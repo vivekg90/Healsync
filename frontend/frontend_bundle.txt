@@ -1,0 +1,3976 @@
+﻿
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\public\index.html ====================
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Web site created using create-react-app"
+    />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <title>React App</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-1n8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-1n8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8g8" crossorigin="anonymous"></script>
+  </body>
+</html>
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\components\Footer.jsx ====================
+
+import React from 'react';
+import { Container, Row, Col } from 'react-bootstrap';
+
+const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer
+      className="bg-success text-center text-light mt-auto"
+      style={{
+        height: '32px',                      // Fixed minimal height
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <Container fluid>
+        <Row className="justify-content-center text-center gx-2">
+          <Col xs="auto" className="px-2">
+            <span style={{ fontSize: '0.85rem' }}>
+              &copy; {currentYear} HealSync. All rights reserved.
+            </span>
+          </Col>
+        </Row>
+      </Container>
+    </footer>
+  );
+};
+
+export default Footer;
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\components\Header.jsx ====================
+
+import { Navbar, Nav, Container, Button } from 'react-bootstrap';
+import { LinkContainer } from 'react-router-bootstrap';
+import HealSyncLogo from '../assets/HealSync.png';
+import { FaSignOutAlt,FaArrowLeft } from 'react-icons/fa';
+import { useNavigate } from "react-router-dom";
+
+const Header = ({ loggedIn, setLoggedIn }) => {
+  const navigate = useNavigate();
+  const handleLogout = () => {
+    localStorage.removeItem('user');
+    window.location.href = '/'; // redirect to login page or home
+  };
+
+    const handleBack = () => {
+        navigate(-1);
+    };
+
+
+  return (
+    <Navbar bg="success" variant="dark" expand="lg" sticky="top" className="py-2">
+      <Container fluid="md" className="gx-2">
+        <LinkContainer to="/">
+          <Navbar.Brand as="span" className="d-flex align-items-center">
+            <img
+              src={HealSyncLogo}
+              alt="HealSync Logo"
+              height="60"
+              className="d-inline-block align-top"
+            />
+            <span className="ms-3 d-none d-md-block fs-3">
+              HealSync <small className="text-light opacity-75 fs-6">- Unified Multi-Hospital Appointment Booking Platform</small>
+            </span>
+          </Navbar.Brand>
+        </LinkContainer>
+
+        <Navbar.Toggle aria-controls="basic-navbar-nav" className="border-0 p-1" />
+        <Navbar.Collapse id="basic-navbar-nav">
+          <Nav className="ms-auto align-items-center">
+            {!loggedIn ? (
+              <>
+                <LinkContainer to="/">
+                  <Nav.Link className="px-3 fs-5 text-white">Login</Nav.Link>
+                </LinkContainer>
+                <LinkContainer to="/register">
+                  <Nav.Link className="px-3 fs-5 text-white">Register</Nav.Link>
+                </LinkContainer>
+              </>
+            ) : (
+                <>
+                    <Button variant="secondary" onClick={handleBack} className="me-2">
+                        <FaArrowLeft className="me-1" /> Back
+                    </Button>
+                    <Button variant="danger" onClick={handleLogout}>
+                        <FaSignOutAlt className="me-1" /> Logout
+                    </Button>
+                </>
+            )}
+          </Nav>
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
+  );
+};
+
+export default Header;
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\constants\days.js ====================
+
+ const daysOfWeek = [
+    { key: 'mon', text: 'Monday', value: 'Monday' },
+    { key: 'tue', text: 'Tuesday', value: 'Tuesday' },
+    { key: 'wed', text: 'Wednesday', value: 'Wednesday' },
+    { key: 'thu', text: 'Thursday', value: 'Thursday' },
+    { key: 'fri', text: 'Friday', value: 'Friday' },
+    { key: 'sat', text: 'Saturday', value: 'Saturday' },
+    { key: 'sun', text: 'Sunday', value: 'Sunday' },
+  ];
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\constants\hospitals.js ====================
+
+const hospitalOptions = [
+  { key: 'hospital1', text: 'All India Institute of Medical Sciences (AIIMS), Delhi', value: 'AIIMS Delhi' },
+  { key: 'hospital2', text: 'Fortis Memorial Research Institute, Mumbai', value: 'Fortis Memorial Research Institute' },
+  { key: 'hospital3', text: 'Apollo Hospitals, Mumbai', value: 'Apollo Hospitals Mumbai' },
+  { key: 'hospital4', text: 'Christian Medical College (CMC), Vellore', value: 'CMC Vellore' },
+  { key: 'hospital5', text: 'Medanta â€“ The Medicity, Mumbai', value: 'Medanta The Medicity' },
+  { key: 'hospital6', text: 'Kokilaben Dhirubhai Ambani Hospital, Mumbai', value: 'Kokilaben Hospital' },
+  { key: 'hospital7', text: 'Victoria Hospital, Bengaluru', value: 'Victoria Hospital'  }, 
+  { key: 'hospital8', text: 'Sahyadri Hospital, Pune', value: 'Sahyadri Hospital' }, 
+  { key: 'hospital9', text: 'Jehangir Hospital, Pune', value: 'Jehangir Hospital' }, 
+  { key: 'hospital10', text: 'Ruby Hall Clinic, Pune', value: 'Ruby Hall Clinic' }, 
+  { key: 'hospital11', text: 'Ratna Memorial Hospital, Pune', value: 'Ratna Memorial Hospital' }, 
+  { key: 'hospital12', text: 'Lokmanya Hospital, Pune', value: 'Lokmanya Hospital' }, 
+  { key: 'hospital13', text: 'Ranka Hospital, Pune', value: 'Ranka Hospital' }, 
+  { key: 'hospital14', text: 'Noble Hospital, Pune', value: 'Noble Hospital' }, 
+  { key: 'hospital15', text: 'Deenanath Mangeshkar Hospital, Pune', value: 'Deenanath Mangeshkar Hospital' }, 
+  { key: 'hospital16', text: 'Starline Health Hospital, Mumbai', value: 'Starline Health Hospital' },
+  { key: 'hospital17', text: 'Sunset Horizon Clinic, Mumbai', value: 'Sunset Horizon Clinic' },
+  { key: 'hospital18', text: 'Crystal Waters Health Facility, Mumbai', value: 'Crystal Waters Health Facility' },
+  { key: 'hospital19', text: 'Westfield Medical Center, Mumbai', value: 'Westfield Medical Center' },
+  { key: 'hospital20', text: 'Jayadeva Institute of Cardiovascular Sciences & Research, Bengaluru', value: 'Jayadeva Institute'  }
+];
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\constants\hours.js ====================
+
+      const hours = [
+        { key: '08:00', text: '08:00', value: '08:00' },
+        { key: '09:00', text: '09:00', value: '09:00' },
+        { key: '10:00', text: '10:00', value: '10:00' },
+        { key: '11:00', text: '11:00', value: '11:00' },
+        { key: '12:00', text: '12:00', value: '12:00' },
+        { key: '13:00', text: '13:00', value: '13:00' },
+        { key: '14:00', text: '14:00', value: '14:00' },
+        { key: '15:00', text: '15:00', value: '15:00' },
+        { key: '16:00', text: '16:00', value: '16:00' },
+        { key: '17:00', text: '17:00', value: '17:00' },
+        { key: '18:00', text: '18:00', value: '18:00' },
+        { key: '19:00', text: '19:00', value: '19:00' },
+      ];
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\constants\spicalizations.js ====================
+
+export const specializationOptions = [
+    { key: 'orthopedics', text: 'Orthopedics', value: 'Orthopedics' },
+    { key: 'cardiology', text: 'Cardiology', value: 'Cardiology' },
+    { key: 'dermatology', text: 'Dermatology (Skin)', value: 'Dermatology (Skin)' },
+    { key: 'neurology', text: 'Neurology', value: 'Neurology' },
+    { key: 'pediatrics', text: 'Pediatrics', value: 'Pediatrics' },
+    { key: 'generalSurgery', text: 'General Surgery', value: 'General Surgery' },
+    { key: 'dentistry', text: 'Dentistry', value: 'Dentistry' },
+    { key: 'psychiatry', text: 'Psychiatry', value: 'Psychiatry' },
+    { key: 'ophthalmology', text: 'Ophthalmology (Eye Diseases)', value: 'Ophthalmology' },
+    { key: 'gynecology', text: 'Gynecology', value: 'Gynecology' },
+    { key: 'neurosurgery', text: 'Neurosurgery', value: 'Neurosurgery' },
+    { key: 'gastroenterology', text: 'Gastroenterology', value: 'Gastroenterology' },
+    { key: 'physiotherapy', text: 'Physiotherapy', value: 'Physiotherapy' },
+    { key: 'endocrinology', text: 'Endocrinology', value: 'Endocrinology' },
+    { key: 'infectiousDiseases', text: 'Infectious Diseases', value: 'Infectious Diseases' },
+    { key: 'otolaryngology', text: 'Ear, Nose, and Throat (ENT)', value: 'ENT' },
+    { key: 'urology', text: 'Urology', value: 'Urology' },
+    { key: 'hematology', text: 'Hematology', value: 'Hematology' },
+    { key: 'rheumatology', text: 'Rheumatology', value: 'Rheumatology' },
+    { key: 'pulmonology', text: 'Pulmonology (Lung Diseases)', value: 'Pulmonology' }
+];
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\css\Login.css ====================
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1rem; /* mb: 4 means 1.5rem in Bootstrap, adjust if needed */
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+}
+
+.input {
+  margin-bottom: 0.5rem; 
+}
+
+.button {
+  margin-top: 1rem; 
+  background-color: #388e3c;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.button:hover {
+  background-color: #2e7d32;
+  transform: scale(1.05);
+}
+
+.linkButton {
+  color: #388e3c;
+  text-decoration: underline;
+  font-weight: bold;
+  padding: 0;
+  min-width: 0;
+}
+
+.signupContainer {
+  margin-top: 1rem; 
+  text-align: center;
+}
+
+
+.form > * {
+  margin-bottom: 0.75rem !important;
+}
+
+
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\css\PatientHome.css ====================
+
+body {
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+.ui.header {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.ui.segment {
+    padding: 30px;
+    animation: fadeIn 1s ease-in;
+}
+
+/* Doctor Card Animations */
+.doctor-card-enter {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.doctor-card-enter-active {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 500ms, transform 500ms ease-in-out;
+}
+
+.doctor-card-exit {
+    opacity: 1;
+}
+
+.doctor-card-exit-active {
+    opacity: 0;
+    transition: opacity 500ms ease-in-out;
+}
+
+h3, h2 {
+    text-align: center;
+}
+
+/* Success and Warning Messages */
+.ui.success.message {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.ui.warning.message {
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+    color: #856404;
+}
+
+/* Loading Animation */
+.dimmer {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.loader {
+    font-size: 2em;
+    color: #fff;
+}
+
+.ui.button {
+    background-color: #1b6d2f;
+    color: white;
+    font-weight: bold;
+}
+
+.ui.button:hover {
+    background-color: #155724;
+}
+
+/* Dropdown and Form Field Styles */
+.ui.dropdown, .ui.form .field {
+    font-size: 16px;
+}
+
+/* Red Button Styling */
+.ui.button.red {
+    background-color: #d9534f;
+}
+
+.ui.button.red:hover {
+    background-color: #c9302c;
+}
+
+.center-align {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Styling for List Items in Appointments Section */
+.ui.list .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+}
+
+.ui.list .item .description {
+    font-size: 14px;
+    color: #555;
+}
+
+.ui.list .item .header {
+    font-weight: bold;
+}
+
+/* Hover Effect for Doctor Cards */
+.ui.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+/* General Effect for Adding Animation to the Page */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Tab Content Animation */
+.tab-content-enter {
+    animation: slideInFromLeft 0.5s ease-out;
+}
+
+/* Form Animation */
+form {
+    animation: fadeIn 0.8s ease-out;
+}
+
+/* General Card Hover Effect */
+.ui.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+/* Doctor Card Animations */
+.doctor-card-enter {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+.doctor-card-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 500ms, transform 500ms ease-out;
+}
+
+.doctor-card-exit {
+    opacity: 1;
+}
+
+.doctor-card-exit-active {
+    opacity: 0;
+    transition: opacity 500ms ease-out;
+}
+
+/* Hover Effect for List Items */
+.ui.list .item:hover {
+    background-color: #f4f4f4;
+    transition: background-color 0.3s ease;
+}
+
+/* Hover Effect for Delete Button */
+.ui.button:hover {
+    background-color: #e60000;
+    border-color: #e60000;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect for List Items */
+.ui.list .item:hover {
+    background-color: #f1f1f1;
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+/* Hover Effect for Delete Button */
+.ui.button:hover {
+    background-color: #e60000 !important;
+    border-color: #e60000 !important;
+    color: white;
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+}
+
+/* Appointment Card Animations */
+.appointment-card-enter {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.appointment-card-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.appointment-card-exit {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.appointment-card-exit-active {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* Card Hover Animation */
+.ui.card:hover {
+    transform: scale(1.05) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* Hover Effect for Delete Button */
+.ui.button:hover {
+    background-color: #ff4d4d !important;
+    color: white !important;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    transform: scale(1.1);
+}
+
+.healSync-logo {
+  height: 20rem;
+  width: 20rem;
+  background-size: cover;
+  margin: auto;
+  margin-top: -3rem;
+  margin-bottom: -3rem;
+}
+
+/** css for book-appointment updates **/
+.time-selector-wrapper {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 48px;
+  background-color: #f9f9f9;
+}
+
+.time-button {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background-color: #e0e0e0;
+  color: #333;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.time-button.selected {
+  background-color: #2185d0;
+  color: white;
+  font-weight: bold;
+}
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\pages\AddAmbulance.jsx ====================
+
+import  { useState } from 'react';
+import axios from 'axios';
+
+function AddAmbulance() {
+  const [registrationNumber, setRegistrationNumber] = useState('');
+  const [driverName, setDriverName] = useState('');
+  const [message, setMessage] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const newAmbulance = {
+      registrationNumber,
+      driverName,
+      status: 'AVAILABLE' 
+    };
+
+    try {
+      const response = await axios.post('http://localhost:8080/api/ambulances/add', newAmbulance);
+      setMessage('Ambulance added successfully!');
+      setRegistrationNumber('');
+      setDriverName('');
+    } catch (error) {
+      console.error('Error adding ambulance:', error);
+      setMessage('Error adding ambulance');
+    }
+  };
+
+  return (
+    <div className="ui container">
+      <h2>Add New Ambulance</h2>
+      <form className="ui form" onSubmit={handleSubmit}>
+        <div className="field">
+          <label>Registration Number:</label>
+          <input
+            type="text"
+            value={registrationNumber}
+            onChange={(e) => setRegistrationNumber(e.target.value)}
+            required
+          />
+        </div>
+        <div className="field">
+          <label>Driver Name:</label>
+          <input
+            type="text"
+            value={driverName}
+            onChange={(e) => setDriverName(e.target.value)}
+            required
+          />
+        </div>
+        <button type="submit" className="ui primary button">Add Ambulance</button>
+      </form>
+      {message && <div className="ui message">{message}</div>}
+    </div>
+  );
+}
+
+export default AddAmbulance;
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\pages\AdminHome.jsx ====================
+
+import { useEffect, useState } from "react";
+import { Container,Grid,Typography,Paper,Button,Avatar,List,ListItem,ListItemAvatar,ListItemText,Dialog,DialogTitle,DialogContent,TextField,Tabs,Tab,Box,CircularProgress,Chip,Stack} from "@mui/material";
+import { Delete, Edit, CheckCircle, Cancel, AccessTime, Help } from "@mui/icons-material";
+
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import api from "../services/api";
+
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+
+export default function AdminHome() {
+
+  const [appointments, setAppointments] = useState([]);
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState(0);
+  const [doctors, setDoctors] = useState([]);
+  const [patients, setPatients] = useState([]);
+  const [hospitals, setHospitals] = useState([]);
+  const [specializations, setSpecialization] = useState([]);
+  const [hospitalName, setHospitalName] = useState("");
+  const [hospitalCity, setHospitalCity] = useState("");
+  const [hospitalAddress, setHospitalAddress] = useState("");
+  const [specializationName, setSpecializationName] = useState("");
+  const [selectedHospital, setSelectedHospital] = useState(null); // Initialize to null, but handle carefully
+  const [selectedSpecialization, setSelectedSpecialization] = useState(null); // Initialize to null, but handle carefully
+  const [openHospitalDialog, setOpenHospitalDialog] = useState(false);
+  const [openSpecializationDialog, setOpenSpecializationDialog] = useState(false);
+
+  // States for Ambulance management (ONLY for adding)
+  const [ambulanceContactNumber, setAmbulanceContactNumber] = useState("");
+  const [ambulanceDriverName, setAmbulanceDriverName] = useState("");
+  const [ambulanceRegistrationNumber, setAmbulanceRegistrationNumber] = useState("");
+  const [ambulanceStatus, setAmbulanceStatus] = useState("");
+
+  // NEW STATE FOR DOCTOR APPOINTMENT STATS
+  const [doctorStats, setDoctorStats] = useState([]);
+
+  // Helper function to safely get array data from API response
+  // Added more robust checks and logging
+  const getArrayFromResponse = (data, endpointName = "unknown") => {
+    if (data === null || data === undefined) {
+      console.warn(`[${endpointName}] API response data was NULL or UNDEFINED. Returning empty array.`);
+      return [];
+    }
+    if (!Array.isArray(data)) {
+      console.warn(`[${endpointName}] API response data was NOT an array. Type: ${typeof data}. Value:`, data, `. Returning empty array.`);
+      return [];
+    }
+    return data;
+  };
+
+  // Load users (doctors and patients)
+  useEffect(() => {
+    const fetchUsers = async () => {
+      setLoading(true);
+      try {
+        const response = await api.get("/auth/all?role=ADMIN");
+        console.log("[Users Fetch] Raw API response data:", response.data); // Debugging log
+        const allUsers = getArrayFromResponse(response.data, "users");
+
+        // Ensure allUsers is an array before filtering
+        if (Array.isArray(allUsers)) {
+          setDoctors(allUsers.filter((user) => user.role === "DOCTOR"));
+          setPatients(allUsers.filter((user) => user.role === "PATIENT"));
+        } else {
+          console.error("[Users Fetch] getArrayFromResponse returned non-array for users.");
+          setDoctors([]);
+          setPatients([]);
+        }
+      } catch (error) {
+        toast.error("Error fetching users");
+        console.error("Error fetching users:", error.response ? error.response.data : error.message);
+        setDoctors([]);
+        setPatients([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchUsers();
+  }, []);
+
+  // Load appointments
+  useEffect(() => {
+    const fetchAppointments = async () => {
+      setLoading(true);
+      try {
+        const response = await api.get("/auth/appointments?role=ADMIN");
+        console.log("[Appointments Fetch] Raw API response data:", response.data); // Debugging log
+        setAppointments(getArrayFromResponse(response.data, "appointments"));
+      } catch (error) {
+        toast.error("Error fetching appointments");
+        console.error("Error fetching appointments:", error.response ? error.response.data : error.message);
+        setAppointments([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchAppointments();
+  }, []);
+
+  // Load hospitals
+  useEffect(() => {
+    const fetchHospitals = async () => {
+      try {
+        const response = await api.get("/hospitals/all");
+        console.log("[Hospitals Fetch] Raw API response data:", response.data); // Debugging log
+        setHospitals(getArrayFromResponse(response.data, "hospitals"));
+      } catch (error) {
+        toast.error("Error fetching hospitals");
+        console.error("Error fetching hospitals:", error.response ? error.response.data : error.message);
+        setHospitals([]);
+      }
+    };
+    fetchHospitals();
+  }, []);
+
+  // Load specializations
+  useEffect(() => {
+    const fetchSpecializations = async () => {
+      try {
+        const response = await api.get("/specializations/all");
+        console.log("[Specializations Fetch] Raw API response data:", response.data); // Debugging log
+        setSpecialization(getArrayFromResponse(response.data, "specializations"));
+      } catch (error) {
+        toast.error("Error fetching specializations");
+        console.error("Error fetching specializations:", error.response ? error.response.data : error.message);
+        setSpecialization([]);
+      }
+    };
+    fetchSpecializations();
+  }, []);
+
+  // NEW useEffect to fetch doctor appointment statistics
+  useEffect(() => {
+    const fetchDoctorStats = async () => {
+      try {
+        // Using your provided backend endpoint
+        const response = await api.get("/appointments/doctors-availability-summary");
+        console.log("[Doctor Stats Fetch] Raw API response data:", response.data);
+        setDoctorStats(getArrayFromResponse(response.data, "doctorStats"));
+      } catch (error) {
+        toast.error("Error fetching doctor statistics");
+        console.error("Error fetching doctor statistics:", error.response ? error.response.data : error.message);
+        setDoctorStats([]);
+      }
+    };
+    fetchDoctorStats();
+  }, []); // Empty dependency array to fetch once on component mount
+
+  const handleEdit = (user) => {
+    setSelectedUser(user);
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+    setSelectedUser(null);
+  };
+
+  const handleSubmit = async () => {
+    setLoading(true);
+    try {
+      await api.put(`/auth/update/${selectedUser.id}`, selectedUser);
+
+      toast.success("User updated successfully!");
+      // Re-fetch users to ensure lists are fully updated after an edit
+      // Or, more efficiently, update the specific user in the state
+      if (selectedUser.role === "DOCTOR") {
+        setDoctors(doctors.map((user) => (user.id === selectedUser.id ? selectedUser : user)));
+      } else if (selectedUser.role === "PATIENT") {
+        setPatients(patients.map((user) => (user.id === selectedUser.id ? selectedUser : user)));
+      }
+      handleClose();
+    } catch (error) {
+      toast.error("Error updating user");
+      console.error("Error updating user:", error.response ? error.response.data : error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setSelectedUser({ ...selectedUser, [name]: value });
+  };
+
+  const handleDelete = async (userId) => {
+    if (window.confirm("Are you sure you want to delete this user?")) {
+      setLoading(true);
+      try {
+        await api.delete(`/auth/delete/${userId}`);
+        toast.success("User deleted successfully!");
+        setDoctors(doctors.filter((user) => user.id !== userId));
+        setPatients(patients.filter((user) => user.id !== userId));
+      } catch (error) {
+        toast.error("Error deleting user");
+        console.error("Error deleting user:", error.response ? error.response.data : error.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+  };
+
+
+  const getStatusIcon = (status) => {
+    switch ((status || "").toLowerCase()) {
+      case "pending":
+        return <AccessTime color="warning" />;
+      case "confirmed":
+        return <CheckCircle color="success" />;
+      case "cancelled":
+        return <Cancel color="error" />;
+      default:
+        return <Help color="disabled" />;
+    }
+  };
+
+  const renderUsers = (userList) => {
+    console.log("[renderUsers] userList:", userList); // Debugging log
+    return (
+      <List>
+        {Array.isArray(userList) && userList.map((user) => (
+          <ListItem key={user.id} sx={styles.listItem}>
+            <ListItemAvatar>
+              <Avatar src={user.gender === "MALE" ? "/male.png" : "/female.png"} />
+            </ListItemAvatar>
+            <ListItemText
+              primary={`${user.firstName || ''} ${user.lastName || ''}`} // Defensive access
+              secondary={`${user.role || ''} | ${user.email || ''}`} // Defensive access
+            />
+            <Stack direction="row" spacing={1}>
+              <Button variant="contained" color="primary" onClick={() => handleEdit(user)}>
+                <Edit />
+              </Button>
+              <Button variant="contained" color="error" onClick={() => handleDelete(user.id)}>
+                <Delete />
+              </Button>
+            </Stack>
+          </ListItem>
+        ))}
+      </List>
+    );
+  };
+
+  const renderAppointments = () => {
+    console.log("[renderAppointments] appointments:", appointments); // Debugging log
+    return (
+      <List>
+        {Array.isArray(appointments) && appointments.map((appointment) => (
+          <ListItem key={appointment.id} sx={styles.listItem}>
+            <ListItemText
+              primary={`Date: ${appointment.day || 'N/A'} at ${appointment.time || 'N/A'}`}
+              secondary={`Doctor: ${appointment.doctor?.user?.firstName || 'N/A'} ${appointment.doctor?.user?.lastName || 'N/A'} | Patient: ${appointment.patient?.user?.firstName || 'N/A'} ${appointment.patient?.user?.lastName || 'N/A'}`}
+            />
+            <Chip
+              icon={getStatusIcon(appointment.status)}
+              label={appointment.status || "Unknown"}
+              variant="outlined"
+            />
+          </ListItem>
+        ))}
+      </List>
+    );
+  };
+
+  const handleHospitalSubmit = async (event) => {
+    event.preventDefault();
+    if (!hospitalName || !hospitalCity || !hospitalAddress) {
+      toast.error("Please fill all fields");
+      return;
+    }
+    setLoading(true);
+    try {
+      const response = await api.post("/hospitals/add", { name: hospitalName, city: hospitalCity, address: hospitalAddress });
+      toast.success("Hospital added successfully!");
+      if (response.data) {
+        setHospitals([...hospitals, response.data]);
+      }
+      setHospitalName("");
+      setHospitalCity("");
+      setHospitalAddress("");
+    } catch (error) {
+      toast.error("Error adding hospital");
+      console.error("Error adding hospital:", error.response ? error.response.data : error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSpecializationSubmit = async (event) => {
+    event.preventDefault();
+    if (!specializationName) {
+      toast.error("Please fill all fields");
+      return;
+    }
+    setLoading(true);
+    try {
+        const response = await api.post("/specializations/add", {
+            name: specializationName,
+        });
+
+      toast.success("Specialization added successfully!");
+      if (response.data) {
+        setSpecialization([...specializations, response.data]);
+      }
+      setSpecializationName("");
+    } catch (error) {
+      toast.error("Error adding specialization");
+      console.error("Error adding specialization:", error.response ? error.response.data : error.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleEditSpecialization = (specialization) => {
+    setSelectedSpecialization(specialization);
+    setSpecializationName(specialization.name);
+    setOpenSpecializationDialog(true);
+  };
+
+  const handleDeleteSpecialization = async (specializationId) => {
+    if (window.confirm("Are you sure you want to delete this specialization?")) {
+      setLoading(true);
+      try {
+        await api.delete(`/specializations/delete/${specializationId}`);
+        toast.success("Specialization deleted successfully!");
+        setSpecialization(specializations.filter((s) => s.id !== specializationId));
+      } catch (error) {
+        toast.error("Error deleting specialization");
+        console.error("Error deleting specialization:", error.response ? error.response.data : error.message);
+      } finally {
+      setLoading(false);
+      }
+    }
+  };
+
+  const handleEditHospital = (hospital) => {
+    setSelectedHospital(hospital);
+    setHospitalName(hospital.name);
+    setHospitalCity(hospital.city);
+    setHospitalAddress(hospital.address);
+    setOpenHospitalDialog(true);
+  };
+
+  const handleDeleteHospital = async (hospitalId) => {
+    if (window.confirm("Are you sure you want to delete this hospital?")) {
+      setLoading(true);
+      try {
+        await api.delete(`/hospitals/delete/${hospitalId}`);
+        toast.success("Hospital deleted successfully!");
+        setHospitals(hospitals.filter((hospital) => hospital.id !== hospitalId));
+      } catch (error) {
+        toast.error("Error deleting hospital");
+        console.error("Error deleting hospital:", error.response ? error.response.data : error.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+  };
+
+  const handleSubmitHospital = async () => {
+    if (!hospitalName || !hospitalCity || !hospitalAddress) {
+      toast.error("Please fill all fields");
+      return;
+    }
+    setLoading(true);
+    try {
+      const updatedHospital = { name: hospitalName, city: hospitalCity, address: hospitalAddress };
+      await api.put(`/hospitals/update/${selectedHospital.id}`, updatedHospital);
+      toast.success("Hospital updated successfully!");
+      setHospitals(hospitals.map((h) => (h.id === selectedHospital.id ? { ...h, ...updatedHospital } : h)));
+      setOpenHospitalDialog(false);
+    } catch (error) {
+      toast.error("Error updating hospital");
+      console.error("Error updating hospital:", error.response ? error.response.data : error.message);
+    } finally {
+      setLoading(false);
+    }
+    setHospitalName("");
+    setHospitalCity("");
+    setHospitalAddress("");
+  };
+
+  const handleSubmitSpecialization = async () => {
+    if (!specializationName) {
+      toast.error("Please fill all fields");
+      return;
+    }
+    setLoading(true);
+    try {
+      const updatedSpecialization = { name: specializationName };
+      await api.put(`/specializations/update/${selectedSpecialization.id}`, updatedSpecialization);
+      toast.success("Specialization updated successfully!");
+      setSpecialization(specializations.map((s) => (s.id === selectedSpecialization.id ? { ...s, ...updatedSpecialization } : s)));
+      setOpenSpecializationDialog(false);
+    } catch (error) {
+      toast.error("Error updating specialization");
+      console.error("Error updating specialization:", error.response ? error.response.data : error.message);
+    } finally {
+      setLoading(false);
+    }
+    setSpecializationName("");
+  };
+
+  // Ambulance Handlers (ONLY for adding)
+  const handleAddAmbulance = async (event) => {
+    event.preventDefault();
+    if (!ambulanceContactNumber || !ambulanceDriverName || !ambulanceRegistrationNumber || !ambulanceStatus) {
+      toast.error("Please fill all ambulance fields");
+      return;
+    }
+    setLoading(true);
+    const ambulanceData = {
+      contact_number: ambulanceContactNumber,
+      driver_name: ambulanceDriverName,
+      registration_number: ambulanceRegistrationNumber,
+      status: ambulanceStatus,
+    };
+    console.log("Sending ambulance data:", ambulanceData);
+    try {
+      await api.post("/ambulances/add", ambulanceData);
+      toast.success("Ambulance added successfully!");
+      setAmbulanceContactNumber("");
+      setAmbulanceDriverName("");
+      setAmbulanceRegistrationNumber("");
+      setAmbulanceStatus("");
+    } catch (error) {
+      console.error("Error adding ambulance:", error.response ? error.response.data : error.message);
+      toast.error("Error adding ambulance. Please check the server logs for details.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Removed getDoctorFullName helper as doctorName is now directly available in DTO
+  // const getDoctorFullName = (doctorId) => {
+  //   const doctor = doctors.find(doc => doc.id === doctorId);
+  //   return doctor ? `${doctor.firstName} ${doctor.lastName}` : `Doctor ID: ${doctorId}`;
+  // };
+
+  return (
+    <Container sx={{ mt: 4 }}>
+      <Paper sx={{ p: 2, mb: 2 }}>
+        <Grid container justifyContent="space-between" alignItems="center">
+          <Typography variant="h4">Admin Dashboard</Typography>
+        </Grid>
+        <Box sx={{ mt: 2 }}>
+          <Tabs value={activeTab} onChange={(e, newVal) => setActiveTab(newVal)} variant="scrollable" scrollButtons="auto">
+            <Tab label="Doctors" />
+            <Tab label="Patients" />
+            <Tab label="Appointments" />
+            <Tab label="Hospitals" />
+            <Tab label="Add Hospital" />
+            <Tab label="Specializations" />
+            <Tab label="Add Specialization" />
+            <Tab label="Add Ambulance" />
+            {/* NEW TAB FOR DOCTOR STATS */}
+            <Tab label="Doctor Statistics" />
+          </Tabs>
+          <Box sx={{ mt: 2 }}>
+            {loading && <CircularProgress />}
+            {activeTab === 0 && renderUsers(doctors)}
+            {activeTab === 1 && renderUsers(patients)}
+            {activeTab === 2 && renderAppointments()}
+            {activeTab === 3 && (
+              <Box>
+                <Typography variant="h6">Hospitals</Typography>
+                <List>
+                  {/* Debugging log for hospitals list before map */}
+                  {console.log("[Hospitals Render] hospitals:", hospitals)}
+                  {Array.isArray(hospitals) && hospitals.map((hospital) => (
+                    <ListItem key={hospital.id} sx={styles.listItem}>
+                      <ListItemText primary={hospital.name || 'N/A'} secondary={`${hospital.city || 'N/A'} | ${hospital.address || 'N/A'}`} />
+                      <Stack direction="row" spacing={1}>
+                        <Button variant="contained" color="primary" onClick={() => handleEditHospital(hospital)}>
+                          <Edit />
+                        </Button>
+                        <Button variant="contained" color="error" onClick={() => handleDeleteHospital(hospital.id)}>
+                          <Delete />
+                        </Button>
+                      </Stack>
+                    </ListItem>
+                  ))}
+                </List>
+              </Box>
+            )}
+            {activeTab === 4 && (
+              <Box component="form" onSubmit={handleHospitalSubmit}>
+                <TextField
+                  label="Hospital Name"
+                  value={hospitalName}
+                  onChange={(e) => setHospitalName(e.target.value)}
+                  fullWidth
+                  margin="normal"
+                  required
+                />
+                <TextField
+                  label="City"
+                  value={hospitalCity}
+                  onChange={(e) => setHospitalCity(e.target.value)}
+                  fullWidth
+                  margin="normal"
+                  required
+                />
+                <TextField
+                  label="Address"
+                  value={hospitalAddress}
+                  onChange={(e) => setHospitalAddress(e.target.value)}
+                  fullWidth
+                  margin="normal"
+                  required
+                />
+                <Button type="submit" variant="contained" color="primary">
+                  Add Hospital
+                </Button>
+              </Box>
+            )}
+            {activeTab === 5 && (
+              <Box>
+                <Typography variant="h6">Specializations</Typography>
+                <List>
+                  {/* Debugging log for specializations list before map */}
+                  {console.log("[Specializations Render] specializations:", specializations)}
+                  {Array.isArray(specializations) && specializations.map((specialization) => (
+                    <ListItem key={specialization.id} sx={styles.listItem}>
+                      <ListItemText primary={specialization.name || 'N/A'} />
+                      <Stack direction="row" spacing={1}>
+                        <Button variant="contained" color="primary" onClick={() => handleEditSpecialization(specialization)}>
+                          <Edit />
+                        </Button>
+                        <Button variant="contained" color="error" onClick={() => handleDeleteSpecialization(specialization.id)}>
+                          <Delete />
+                        </Button>
+                      </Stack>
+                    </ListItem>
+                  ))}
+                </List>
+              </Box>
+            )}
+            {activeTab === 6 && (
+              <Box component="form" onSubmit={handleSpecializationSubmit}>
+                <TextField
+                  label="Specialization Name"
+                  value={specializationName}
+                  onChange={(e) => setSpecializationName(e.target.value)}
+                  fullWidth
+                  margin="normal"
+                  required
+                />
+                <Button type="submit" variant="contained" color="primary">
+                  Add Specialization
+                </Button>
+              </Box>
+            )}
+            {activeTab === 7 && (
+              <Box component="form" onSubmit={handleAddAmbulance}>
+                <TextField
+                  label="Contact Number"
+                  value={ambulanceContactNumber}
+                  onChange={(e) => setAmbulanceContactNumber(e.target.value)}
+                  fullWidth
+                  margin="normal"
+                  required
+                />
+                <TextField
+                  label="Driver Name"
+                  value={ambulanceDriverName}
+                  onChange={(e) => setAmbulanceDriverName(e.target.value)}
+                  fullWidth
+                  margin="normal"
+                  required
+                />
+                <TextField
+                  label="Registration Number"
+                  value={ambulanceRegistrationNumber}
+                  onChange={(e) => setAmbulanceRegistrationNumber(e.target.value)}
+                  fullWidth
+                  margin="normal"
+                  required
+                />
+                <TextField
+                  label="Status"
+                  value={ambulanceStatus}
+                  onChange={(e) => setAmbulanceStatus(e.target.value)}
+                  fullWidth
+                  margin="normal"
+                  required
+                />
+                <Button type="submit" variant="contained" color="primary">
+                  Add Ambulance
+                </Button>
+              </Box>
+            )}
+            {/* NEW TAB CONTENT FOR DOCTOR STATS */}
+            {activeTab === 8 && ( // This will be the 9th tab (index 8)
+              <Box sx={{ p: 3 }}> {/* Added padding to the main Box for better spacing */}
+                <Typography variant="h5" component="h2" gutterBottom sx={{ fontWeight: 'bold', color: 'primary.main' }}>
+                  Doctor Appointment Statistics Overview
+                </Typography>
+
+                {loading ? ( // Use the existing loading state
+                  <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: 200 }}>
+                    <CircularProgress />
+                    <Typography variant="subtitle1" sx={{ ml: 2 }}>Loading statistics...</Typography>
+                  </Box>
+                ) : doctorStats.length > 0 ? (
+                  <>
+                    {/* Stacked Bar Chart for all doctors */}
+                    <Paper elevation={3} sx={{ p: 3, mb: 4, borderRadius: 2 }}> {/* Added Paper with elevation */}
+                      <Typography variant="h6" component="h3" gutterBottom sx={{ mb: 2 }}>
+                        Appointments Status Across All Doctors
+                      </Typography>
+                      <ResponsiveContainer width="100%" height={350}>
+                        <BarChart
+                          data={doctorStats.map(stat => ({
+                            name: stat.doctorName, // Use doctorName directly from DTO
+                            Confirmed: stat.confirmed,
+                            Pending: stat.pending,
+                            Cancelled: stat.cancelled,
+                          }))}
+                          margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+                        >
+                          <CartesianGrid strokeDasharray="3 3" />
+                          <XAxis dataKey="name" interval={0} angle={-30} textAnchor="end" height={60} /> {/* Adjust for long names */}
+                          <YAxis allowDecimals={false} /> {/* Ensure Y-axis shows whole numbers */}
+                          <Tooltip cursor={{ fill: 'rgba(0,0,0,0.05)' }} /> {/* Add a subtle cursor */}
+                          <Legend wrapperStyle={{ paddingTop: '10px' }} /> {/* Add padding to legend */}
+                          <Bar dataKey="Confirmed" stackId="a" fill="#4CAF50" name="Confirmed" /> {/* Green */}
+                          <Bar dataKey="Pending" stackId="a" fill="#FFC107" name="Pending" />     {/* Amber */}
+                          <Bar dataKey="Cancelled" stackId="a" fill="#F44336" name="Cancelled" />   {/* Red */}
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </Paper>
+
+                    {/* Individual Pie Charts for each doctor */}
+                    <Typography variant="h6" component="h3" gutterBottom sx={{ mb: 2 }}>
+                      Detailed Appointment Breakdown per Doctor
+                    </Typography>
+                    <Grid container spacing={3}>
+                      {doctorStats.map((stat) => (
+                        <Grid item xs={12} sm={6} md={6} key={stat.doctorId}> {/* Responsive grid */}
+<Paper elevation={2} sx={{
+                            p: 2,
+                            height: '100%',
+                            // Removed width: '150%' - Paper should naturally fill the Grid item's width
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between',
+                            borderRadius: 2,
+                            overflow: 'hidden' // Ensure no overflow from content
+                          }}>                            <Typography variant="subtitle1" align="center" sx={{ mb: 1, fontWeight: 'medium' }}>
+                              {stat.doctorName}
+                            </Typography>
+                            <ResponsiveContainer width="100%" height={200}>
+  <PieChart>
+    <Pie
+      data={[
+        { name: 'Confirmed', value: stat.confirmed },
+        { name: 'Pending', value: stat.pending },
+        { name: 'Cancelled', value: stat.cancelled },
+      ].filter(entry => entry.value > 0)} // Filter out zero values for cleaner pies
+      cx="50%"
+      cy="50%"
+      labelLine={false}
+      outerRadius={70} // Decreased outerRadius to 70 (from 80) for more space
+      dataKey="value"
+      label={({ name, percent }) => `${name} (${(percent * 100).toFixed(0)}%)`}
+      style={{ fontSize: '12px' }} // Apply font size directly to the Pie labels
+    >
+      <Cell key={`cell-confirmed-${stat.doctorId}`} fill="#4CAF50" />
+      <Cell key={`cell-pending-${stat.doctorId}`} fill="#FFC107" />
+      <Cell key={`cell-cancelled-${stat.doctorId}`} fill="#F44336" />
+    </Pie>
+    <Tooltip formatter={(value) => `${value} appointments`} /> {/* Custom tooltip formatter */}
+    <Legend
+      layout="vertical"
+      align="right"
+      verticalAlign="middle"
+      wrapperStyle={{ fontSize: '12px' }} // Made legend font size smaller
+    />
+  </PieChart>
+</ResponsiveContainer>
+
+                            <Typography variant="body2" align="center" sx={{ mt: 1, color: 'text.secondary' }}>
+                                Total Appointments: <Typography component="span" variant="body1" sx={{ fontWeight: 'bold' }}>{stat.totalAppointmentsReceived}</Typography>
+                            </Typography>
+                          </Paper>
+                        </Grid>
+                      ))}
+                    </Grid>
+                  </>
+                ) : (
+                  <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: 200, flexDirection: 'column' }}>
+                    <Typography variant="h6" color="text.secondary" gutterBottom>
+                      No doctor appointment statistics available.
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      Please ensure doctors have appointments or check backend connectivity.
+                    </Typography>
+                  </Box>
+                )}
+              </Box>
+            )} {/* CLOSING PARENTHESIS FOR activeTab === 8 CONDITIONAL RENDERING */}
+          </Box>
+        </Box>
+      </Paper>
+
+      {/* Dialog for editing hospitals */}
+      <Dialog open={openHospitalDialog} onClose={() => setOpenHospitalDialog(false)}>
+        <DialogTitle>Edit Hospital</DialogTitle>
+        <DialogContent>
+          <TextField
+            margin="dense"
+            label="Hospital Name"
+            value={hospitalName}
+            onChange={(e) => setHospitalName(e.target.value)}
+            fullWidth
+          />
+          <TextField
+            margin="dense"
+            label="City"
+            value={hospitalCity}
+            onChange={(e) => setHospitalCity(e.target.value)}
+            fullWidth
+          />
+          <TextField
+            margin="dense"
+            label="Address"
+            value={hospitalAddress}
+            onChange={(e) => setHospitalAddress(e.target.value)}
+            fullWidth
+          />
+          <Box sx={{ mt: 2, display: "flex", justifyContent: "flex-end", gap: 1 }}>
+            <Button variant="contained" color="primary" onClick={handleSubmitHospital}>
+              Save
+            </Button>
+            <Button variant="outlined" onClick={() => setOpenHospitalDialog(false)}>
+              Cancel
+            </Button>
+          </Box>
+        </DialogContent>
+      </Dialog>
+
+      {/* Dialog for editing specializations */}
+      <Dialog open={openSpecializationDialog} onClose={() => setOpenSpecializationDialog(false)}>
+        <DialogTitle>Edit Specialization</DialogTitle>
+        <DialogContent>
+          <TextField
+            margin="dense"
+            label="Specialization Name"
+            value={specializationName}
+            onChange={(e) => setSpecializationName(e.target.value)}
+            fullWidth
+          />
+          <Box sx={{ mt: 2, display: "flex", justifyContent: "flex-end", gap: 1 }}>
+            <Button variant="contained" color="primary" onClick={handleSubmitSpecialization}>
+              Save
+            </Button>
+            <Button variant="outlined" onClick={() => setOpenSpecializationDialog(false)}>
+              Cancel
+            </Button>
+          </Box>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={open} onClose={handleClose}>
+        <DialogTitle>Edit User</DialogTitle>
+        <DialogContent>
+          <TextField
+            margin="dense"
+            label="First Name"
+            name="firstName"
+            fullWidth
+            value={selectedUser?.firstName || ""}
+            onChange={handleChange}
+          />
+          <TextField
+            margin="dense"
+            label="Last Name"
+            name="lastName"
+            fullWidth
+            value={selectedUser?.lastName || ""}
+            onChange={handleChange}
+          />
+          <TextField
+            margin="dense"
+            label="Email"
+            name="email"
+            type="email"
+            fullWidth
+            value={selectedUser?.email || ""}
+            onChange={handleChange}
+          />
+          <TextField
+            margin="dense"
+            label="Role"
+            name="role"
+            fullWidth
+            value={selectedUser?.role || ""}
+            onChange={handleChange}
+          />
+
+          <Box sx={{ mt: 2, display: "flex", justifyContent: "flex-end", gap: 1 }}>
+            <Button variant="contained" color="primary" onClick={handleSubmit}>
+              Save
+            </Button>
+            <Button variant="outlined" onClick={handleClose}>
+              Cancel
+            </Button>
+          </Box>
+        </DialogContent>
+      </Dialog>
+
+      <ToastContainer position="bottom-center" autoClose={3000} />
+    </Container>
+  );
+}
+
+const styles = {
+  listItem: {
+    mb: 2,
+    p: 2,
+    borderRadius: 2,
+    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)",
+    backgroundColor: "#f9f9f9",
+  },
+};
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\pages\AmbulanceBooking.jsx ====================
+
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+
+function AmbulanceBooking() {
+  const [pickupLocation, setPickupLocation] = useState('');
+  const [hospitalId, setHospitalId] = useState('');
+  const [availableAmbulances, setAvailableAmbulances] = useState([]);
+  const [selectedAmbulance, setSelectedAmbulance] = useState('');
+  const [hospitals, setHospitals] = useState([]);
+  const [message, setMessage] = useState('');
+  
+  const patientId = 1; 
+
+  useEffect(() => {
+    const fetchAmbulances = async () => {
+      try {
+        const res = await axios.get('http://localhost:8080/ambulance/available');
+        setAvailableAmbulances(res.data);
+      } catch (err) {
+        console.error('Error fetching ambulances:', err);
+      }
+    };
+
+    const fetchHospitals = async () => {
+      try {
+        const res = await axios.get('http://localhost:8080/hospitals');
+        setHospitals(res.data);
+      } catch (err) {
+        console.error('Error fetching hospitals:', err);
+      }
+    };
+
+    fetchAmbulances();
+    fetchHospitals();
+  }, []);
+
+  const handleBooking = async (e) => {
+    e.preventDefault();
+
+    if (!selectedAmbulance || !hospitalId || !pickupLocation) {
+      setMessage('Please fill all fields.');
+      return;
+    }
+
+    const bookingDto = {
+      patientId,
+      ambulanceId: selectedAmbulance,
+      pickupLocation,
+      hospitalId
+    };
+
+    try {
+      const res = await axios.post('http://localhost:8080/ambulance/book', bookingDto);
+      setMessage(res.data);
+
+      // Refresh list
+      const updated = await axios.get('http://localhost:8080/ambulance/available');
+      setAvailableAmbulances(updated.data);
+    } catch (err) {
+      console.error('Booking failed:', err);
+      setMessage('Booking failed: ' + (err.response?.data || err.message));
+    }
+  };
+
+  return (
+    <div className="ui container">
+      <h2>Book an Ambulance</h2>
+      <form className="ui form" onSubmit={handleBooking}>
+        <div className="field">
+          <label>Pickup Location:</label>
+          <input
+            type="text"
+            value={pickupLocation}
+            onChange={(e) => setPickupLocation(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="field">
+          <label>Drop Location (Hospital):</label>
+          <select
+            value={hospitalId}
+            onChange={(e) => setHospitalId(e.target.value)}
+            required
+          >
+            <option value="">-- Select Hospital --</option>
+            {hospitals.map(h => (
+              <option key={h.id} value={h.id}>{h.name}</option>
+            ))}
+          </select>
+        </div>
+
+        <div className="field">
+          <label>Available Ambulances:</label>
+          <select
+            value={selectedAmbulance}
+            onChange={(e) => setSelectedAmbulance(e.target.value)}
+            required
+          >
+            <option value="">-- Select Ambulance --</option>
+            {availableAmbulances.map(a => (
+              <option key={a.id} value={a.id}>
+                {a.registrationNumber} - {a.driverName}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <button className="ui primary button" type="submit">Book</button>
+      </form>
+      {message && <div className="ui message">{message}</div>}
+    </div>
+  );
+}
+
+export default AmbulanceBooking;
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\pages\BookAmbulance.jsx ====================
+
+// pages/BookAmbulance.jsx
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+
+function BookAmbulance() {
+  const [ambulances, setAmbulances] = useState([]);
+  const [hospitals, setHospitals] = useState([]);
+  const [formData, setFormData] = useState({
+    patientName: "",
+    age: "",
+    pickupLocation: "",
+    dropHospitalId: "",
+    ambulanceId: ""
+  });
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    axios.get("http://localhost:8080/api/ambulances/available")
+      .then(res => setAmbulances(res.data))
+      .catch(err => console.error("Error loading ambulances:", err));
+
+    axios.get("http://localhost:8080/hospitals/all")
+      .then(res => setHospitals(res.data))
+      .catch(err => console.error("Error loading hospitals:", err));
+  }, []);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const payload = {
+      patientName: formData.patientName,
+      age: parseInt(formData.age),
+      pickupLocation: formData.pickupLocation,
+      ambulanceId: parseInt(formData.ambulanceId),
+      hospitalId: parseInt(formData.dropHospitalId),
+    };
+
+    axios.post("http://localhost:8080/api/ambulance-bookings/book", payload)
+      .then(res => {
+        setMessage("ðŸš‘ Ambulance booked successfully!");
+        setFormData({
+          patientName: "",
+          age: "",
+          pickupLocation: "",
+          dropHospitalId: "",
+          ambulanceId: ""
+        });
+      })
+      .catch(err => {
+        console.error("Booking failed:", err);
+        setMessage("âŒ Failed to book ambulance.");
+      });
+  };
+
+  return (
+    <div style={styles.container}>
+      <h2 style={styles.heading}>ðŸš‘ Book an Ambulance</h2>
+      {message && <p style={styles.message}>{message}</p>}
+      
+      <form onSubmit={handleSubmit} style={styles.form}>
+        <div style={styles.field}>
+          <label style={styles.label}>Patient Name:</label>
+          <input
+            type="text"
+            name="patientName"
+            value={formData.patientName}
+            onChange={handleChange}
+            required
+            style={styles.input}
+          />
+        </div>
+
+        <div style={styles.field}>
+          <label style={styles.label}>Age:</label>
+          <input
+            type="number"
+            name="age"
+            value={formData.age}
+            onChange={handleChange}
+            required
+            style={styles.input}
+          />
+        </div>
+
+        <div style={styles.field}>
+          <label style={styles.label}>Pickup Location:</label>
+          <input
+            type="text"
+            name="pickupLocation"
+            value={formData.pickupLocation}
+            onChange={handleChange}
+            required
+            style={styles.input}
+          />
+        </div>
+
+        <div style={styles.field}>
+          <label style={styles.label}>Select Ambulance:</label>
+          <select
+            name="ambulanceId"
+            value={formData.ambulanceId}
+            onChange={handleChange}
+            required
+            style={styles.select}
+          >
+            <option value="">-- Select --</option>
+            {ambulances.map((amb) => (
+              <option key={amb.id} value={amb.id}>
+                {amb.numberPlate} - {amb.driverName}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div style={styles.field}>
+          <label style={styles.label}>Select Hospital:</label>
+          <select
+            name="dropHospitalId"
+            value={formData.dropHospitalId}
+            onChange={handleChange}
+            required
+            style={styles.select}
+          >
+            <option value="">-- Select --</option>
+            {hospitals.map((hos) => (
+              <option key={hos.id} value={hos.id}>
+                {hos.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <button type="submit" style={styles.button}>
+          Book Ambulance
+        </button>
+      </form>
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    maxWidth: "500px",
+    margin: "40px auto",
+    padding: "30px",
+    borderRadius: "10px",
+    boxShadow: "0 0 10px rgba(0,0,0,0.1)",
+    backgroundColor: "#f8f9fa",
+    fontFamily: "Arial, sans-serif",
+  },
+  heading: {
+    textAlign: "center",
+    marginBottom: "20px",
+    color: "#333"
+  },
+  form: {
+    display: "flex",
+    flexDirection: "column"
+  },
+  field: {
+    marginBottom: "15px"
+  },
+  label: {
+    marginBottom: "5px",
+    display: "block",
+    fontWeight: "bold",
+    color: "#555"
+  },
+  input: {
+    padding: "8px",
+    width: "100%",
+    borderRadius: "5px",
+    border: "1px solid #ccc",
+    fontSize: "14px"
+  },
+  select: {
+    padding: "8px",
+    width: "100%",
+    borderRadius: "5px",
+    border: "1px solid #ccc",
+    fontSize: "14px"
+  },
+  button: {
+    padding: "10px 15px",
+    backgroundColor: "#007bff",
+    color: "#fff",
+    fontWeight: "bold",
+    border: "none",
+    borderRadius: "5px",
+    cursor: "pointer",
+    transition: "background-color 0.3s"
+  },
+  message: {
+    textAlign: "center",
+    marginBottom: "15px",
+    fontWeight: "bold"
+  }
+};
+
+export default BookAmbulance;
+
+
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\pages\checkTokenValidity.js ====================
+
+import { jwtDecode } from "jwt-decode";
+export function checkTokenValidity(logoutCallback) {
+  const user = JSON.parse(localStorage.getItem("user"));
+  if (!user || !user.token) {
+    logoutCallback();
+    return;
+  }
+  try {
+    const decoded = jwtDecode(user.token);
+    const now = Date.now() / 1000;
+    // console.log("now",now)
+    if (decoded.exp && decoded.exp < now) {
+      alert("Session expired, please login again.");
+      localStorage.removeItem("user");
+      logoutCallback();
+    }
+  } catch (e) {
+    console.error("Invalid token:", e);
+    localStorage.removeItem("user");
+    logoutCallback();
+  }
+}
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\pages\DoctorHome.jsx ====================
+
+import  { useEffect, useState } from "react";
+
+import { useNavigate } from "react-router-dom";
+
+// React-Bootstrap Imports
+import Container from 'react-bootstrap/Container';
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
+import Card from 'react-bootstrap/Card';
+import Button from 'react-bootstrap/Button';
+import Form from 'react-bootstrap/Form';
+import Alert from 'react-bootstrap/Alert';
+import Nav from 'react-bootstrap/Nav';
+import Tab from 'react-bootstrap/Tab';
+
+// Material-UI Imports
+import FormControl from '@mui/material/FormControl';
+import InputLabel from '@mui/material/InputLabel';
+import Select from '@mui/material/Select';
+import MenuItem from '@mui/material/MenuItem';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
+
+// Icons from react-icons
+import { FaHourglassHalf, FaCheckCircle, FaTimesCircle, FaChartBar } from 'react-icons/fa'; // Added FaChartBar
+
+// Local Assets (assuming these are still used for images)
+import stethoscope from "../assets/stethoscope.png";
+import edit from "../assets/edit.png";
+import timetable from "../assets/timetable.png";
+
+import api from "../services/api";
+
+// Recharts Imports for Bar Chart
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LabelList } from 'recharts'; // Added LabelList
+
+export default function DoctorHome() {
+  const [doctorName, setDoctorName] = useState("");
+  const [doctorId, setDoctorId] = useState("");
+  const [appointments, setAppointments] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [doctorDetails, setDoctorDetails] = useState({
+    hospital: "",
+    specialization: "",
+    workingDays: [],
+    workingHours: [], 
+  });
+
+  const [hospitalOptions, setHospitalOptions] = useState([]);
+  const [specializationOptions, setSpecializationOptions] = useState([]);
+
+
+  const [doctorLoadData, setDoctorLoadData] = useState(null); // Stores the fetched doctor load data
+  const [loadingDoctorLoad, setLoadingDoctorLoad] = useState(false); // Loading state for doctor load data
+
+  const navigate = useNavigate();
+
+  // Dropdown options for working days
+  const daysOfWeek = [
+    { key: "mon", text: "Monday", value: "Monday" },
+    { key: "tue", text: "Tuesday", value: "Tuesday" },
+    { key: "wed", text: "Wednesday", value: "Wednesday" },
+    { key: "thu", text: "Thursday", value: "Thursday" },
+    { key: "fri", text: "Friday", value: "Friday" },
+    { key: "sat", text: "Saturday", value: "Saturday" },
+    { key: "sun", text: "Sunday", value: "Sunday" },
+  ];
+
+  // Dropdown options for working hours
+  const hours = [
+    { key: "08:00", text: "08:00", value: "08:00" },
+    { key: "09:00", text: "09:00", value: "09:00" },
+    { key: "10:00", text: "10:00", value: "10:00" },
+    { key: "11:00", text: "11:00", value: "11:00" },
+    { key: "12:00", text: "12:00", value: "12:00" },
+    { key: "13:00", text: "13:00", value: "13:00" },
+    { key: "14:00", text: "14:00", value: "14:00" },
+    { key: "15:00", text: "15:00", value: "15:00" },
+    { key: "16:00", text: "16:00", value: "16:00" },
+    { key: "17:00", text: "17:00", value: "17:00" },
+    { key: "18:00", text: "18:00", value: "18:00" },
+    { key: "19:00", text: "19:00", value: "19:00" },
+  ];
+
+    useEffect(() => {
+    const fetchDoctorId = async (userId) => {
+        try {
+        const response = await api.get(`/auth/doctorId-by-user/${userId}`);
+        console.log('doc id for userId', userId,'is',response.data);
+        setDoctorId(response.data); 
+        } catch (error) {
+            console.error("Failed to fetch doctor ID:", error);
+            navigate("/");
+        }
+    };
+
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (user) {
+        setDoctorName(`${user.firstName} ${user.lastName}`);
+        fetchDoctorId(user.userId);
+    } else {
+        navigate("/");
+    }
+    }, [navigate]);
+
+
+
+  useEffect(() => {
+    api
+    .get("/hospitals/all")  
+    .then((response) => {
+        const options = response.data.map((hospital) => ({
+        key: hospital.id,
+        text: hospital.name,
+        value: hospital.name,
+        }));
+        setHospitalOptions(options);
+    })
+    .catch((error) => {
+        console.error("An error occurred while loading hospitals:", error);
+    });
+
+    api
+    .get("/specializations/all")
+    .then((response) => {
+        const options = response.data.map((specialization) => ({
+        key: specialization.id,
+        text: specialization.name,
+        value: specialization.name,
+        }));
+        setSpecializationOptions(options);
+    })
+    .catch((error) => {
+        console.error("An error occurred while loading specializations:", error);
+    });
+
+
+    if (doctorId) {
+        setLoading(true);
+        api
+        .get(`/appointments/doctor/${doctorId}`)
+        .then((response) => {
+            setAppointments(response.data);
+            setLoading(false);
+        })
+        .catch((error) => {
+            console.error("An error occurred while loading appointments:", error);
+            setLoading(false);
+        });
+    }
+  }, [doctorId]);
+
+  useEffect(() => {
+    if (
+      doctorId &&
+      hospitalOptions.length > 0 &&
+      specializationOptions.length > 0
+    ) {
+
+        api
+        .get(`/doctors/${doctorId}`)
+        .then((response) => {
+            const data = response.data;
+            const hospitalOption = hospitalOptions.find(
+            (option) => option.text === data.hospital
+            );
+            const specializationOption = specializationOptions.find(
+            (option) => option.text === data.specialization
+            );
+
+            setDoctorDetails({
+            hospital: hospitalOption ? hospitalOption.value : "",
+            specialization: specializationOption ? specializationOption.value : "",
+            workingDays: data.workingDays ? data.workingDays.split(",") : [],
+            workingHours: data.workingHours ? data.workingHours.split(",") : [],
+            });
+        })
+        .catch((error) => {
+            console.error(
+            "An error occurred while loading doctor information:",
+            error
+            );
+        });
+
+    }
+  }, [doctorId, hospitalOptions, specializationOptions]);
+
+  // MODIFIED useEffect to fetch doctor load data - now uses doctorId directly
+  // This useEffect will now also re-run if 'appointments' state changes,
+  // ensuring the chart updates when an appointment status is changed.
+  useEffect(() => {
+    const fetchDoctorLoadData = async () => {
+      if (!doctorId) {
+        setDoctorLoadData(null);
+        return;
+      }
+
+      setLoadingDoctorLoad(true);
+      try {
+        const response = await api.get(`/appointments/doctor-load/${doctorId}`);  // Use doctorId directly
+        setDoctorLoadData(response.data);
+      } catch (error) {
+        console.error("Error fetching doctor load data:", error);
+        setDoctorLoadData(null);
+      } finally {
+        setLoadingDoctorLoad(false);
+      }
+    };
+
+    fetchDoctorLoadData(); 
+  }, [doctorId, appointments]); 
+
+  // Appointment statuses with react-icons
+  const statusOptions = [
+    {
+      key: "pending",
+      text: (
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+          <FaHourglassHalf style={{ color: "#FFA500", marginRight: '8px' }} /> Pending
+        </Box>
+      ),
+      value: "PENDING",
+    },
+    {
+      key: "confirmed",
+      text: (
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+          <FaCheckCircle style={{ color: "#28a745", marginRight: '8px' }} /> Confirmed
+        </Box>
+      ),
+      value: "CONFIRMED",
+    },
+    {
+      key: "cancelled",
+      text: (
+        <Box sx={{ display: 'flex', alignItems: 'center' }}>
+          <FaTimesCircle style={{ color: "#dc3545", marginRight: '8px' }} /> Cancelled
+        </Box>
+      ),
+      value: "CANCELLED",
+    },
+  ];
+
+  // Function to send status update to the backend
+  const handleStatusChange = (appointmentId, newStatus) => {
+    api
+    .put(
+        `/appointments/update-status/${appointmentId}?status=${newStatus}`
+    )
+    .then((response) => {
+        setAppointments(
+        appointments.map((appointment) =>
+            appointment.id === appointmentId
+            ? { ...appointment, status: newStatus }
+            : appointment
+        )
+        );
+        alert("Appointment status updated successfully!");
+    })
+    .catch((error) => {
+        console.error(
+        "An error occurred while updating the appointment status:",
+        error
+        );
+    });
+
+  };
+
+  const handleEditSubmit = async (e) => {
+    e.preventDefault();
+
+    const updateData = {
+      hospital: doctorDetails.hospital,
+      specialization: doctorDetails.specialization,
+      workingDays: doctorDetails.workingDays ? doctorDetails.workingDays.join(",") : "",
+      workingHours:  doctorDetails.workingHours ? doctorDetails.workingHours.join(",") : "",
+    };
+
+    try {
+      const response = await api.put(`/doctors/update/${doctorId}`, updateData);
+      alert("Doctor information updated successfully!");
+    } catch (error) {
+      console.error(
+        "An error occurred while updating doctor information:",
+        error.response ? error.response.data : error.message
+      );
+    }
+  };
+
+  // Helper to get Bootstrap variant for status
+  function getStatusColorVariant(status) {
+    switch ((status || "").toLowerCase()) {
+      case "pending":
+        return "warning";
+      case "confirmed":
+        return "success";
+      case "cancelled":
+        return "danger";
+      default:
+        return "secondary";
+    }
+  }
+
+  // Function to prepare data for the Bar Chart (for grouped bars)
+  const prepareChartData = (loadData) => {
+    if (!loadData || !loadData.load) {
+      return [];
+    }
+    // Map the load object into an array suitable for Recharts
+    return Object.keys(loadData.load).map(day => ({
+      day: day,
+      Confirmed: loadData.load[day].confirmed,
+      Pending: loadData.load[day].pending,
+      Cancelled: loadData.load[day].cancelled,
+      // Calculate total for tooltip or custom label if needed
+      Total: loadData.load[day].confirmed + loadData.load[day].pending + loadData.load[day].cancelled,
+    }));
+  };
+
+  // Custom Tooltip for the chart to show total count
+  const CustomTooltip = ({ active, payload, label }) => {
+    if (active && payload && payload.length) {
+      const data = payload[0].payload; 
+      return (
+        <div style={{ backgroundColor: '#fff', padding: '10px', border: '1px solid #ccc' }}>
+          <p className="label">{`${label}`}</p>
+          {payload.map((entry, index) => (
+            <p key={`item-${index}`} style={{ color: entry.color }}>
+              {`${entry.name}: ${entry.value}`}
+            </p>
+          ))}
+          <p style={{ color: '#333', fontWeight: 'bold' }}>{`Total: ${data.Total}`}</p>
+        </div>
+      );
+    }
+    return null;
+  };
+
+
+  return (
+    <Container className="my-4">
+      {/* Header Row */}
+      <Row className="align-items-center mb-3">
+        <Col xs={4} className="text-start">
+          <img src={stethoscope} alt="HealSync Logo" style={{ maxWidth: "150px" }} />
+        </Col>
+        <Col xs={4} className="text-center">
+          <Typography variant="h4" component="h1" className="mb-0">
+            Welcome, {doctorName}!
+          </Typography>
+        </Col>
+      </Row>
+
+      {/* Tabs */}
+      <Tab.Container defaultActiveKey="appointments">
+        <Nav variant="tabs" className="mb-3">
+          <Nav.Item>
+            <Nav.Link eventKey="appointments">Appointments</Nav.Link>
+          </Nav.Item>
+          <Nav.Item>
+            <Nav.Link eventKey="editProfile">Edit Profile</Nav.Link>
+          </Nav.Item>
+          {/* NEW TAB */}
+          <Nav.Item>
+            <Nav.Link eventKey="doctorLoad">My Schedule Load</Nav.Link> {/* Changed tab name */}
+          </Nav.Item>
+        </Nav>
+
+        <Tab.Content>
+          {/* Appointments Tab */}
+          <Tab.Pane eventKey="appointments">
+            <Card className="shadow-sm p-4 mb-4">
+              <Card.Body>
+                <Typography variant="h5" component="h2" className="text-center mb-4">
+                  <img src={timetable} alt="Appointments" style={{ width: "40px", height: "35px", marginRight: "10px" }} />
+                  Appointments
+                </Typography>
+
+                {loading ? (
+                  <Box className="d-flex justify-content-center my-4">
+                    <CircularProgress />
+                    <Typography variant="body1" className="ms-2">Appointments are loading...</Typography>
+                  </Box>
+                ) : appointments.length > 0 ? (
+                  <Row xs={1} md={2} lg={3} className="g-4">
+                    {appointments.map((appointment) => (
+                      <Col key={appointment.id}>
+                        <Card className="h-100 shadow-sm appointment-card">
+                          <Card.Body>
+                            <Card.Title className="fs-5">
+                              {appointment.patient.user.firstName}{" "}
+                              {appointment.patient.user.lastName}
+                            </Card.Title>
+                            <Card.Text>
+                              Day: {appointment.day} | Time: {appointment.time}
+                            </Card.Text>
+                            <FormControl fullWidth size="small" sx={{ mt: 2 }}>
+                              <InputLabel id={`status-select-label-${appointment.id}`}>Status</InputLabel>
+                              <Select
+                                labelId={`status-select-label-${appointment.id}`}
+                                id={`status-select-${appointment.id}`}
+                                value={appointment.status}
+                                label="Status"
+                                onChange={(e) => handleStatusChange(appointment.id, e.target.value)}
+                                renderValue={(selected) => {
+                                  const option = statusOptions.find(opt => opt.value === selected);
+                                  return option ? option.text : selected;
+                                }}
+                              >
+                                {statusOptions.map((option) => (
+                                  <MenuItem key={option.key} value={option.value}>
+                                    {option.text}
+                                  </MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                          </Card.Body>
+                          <Card.Footer className="d-flex justify-content-end">
+                            <span className={`badge bg-${getStatusColorVariant(appointment.status)}`}>
+                              {appointment.status}
+                            </span>
+                          </Card.Footer>
+                        </Card>
+                      </Col>
+                    ))}
+                  </Row>
+                ) : (
+                  <Alert variant="info">No appointments available</Alert>
+                )}
+              </Card.Body>
+            </Card>
+          </Tab.Pane>
+
+          {/* Edit Profile Tab */}
+          <Tab.Pane eventKey="editProfile">
+            <Card className="shadow-sm p-4 mb-4">
+              <Card.Body>
+                <Typography variant="h5" component="h2" className="text-center mb-4">
+                  <img src={edit} alt="Edit Profile" style={{ width: "40px", height: "35px", marginRight: "10px" }} />
+                  Edit Profile
+                </Typography>
+                <Form onSubmit={handleEditSubmit}>
+                  {/* Hospital Dropdown */}
+                  <Form.Group className="mb-3">
+                    <Form.Label>Hospital</Form.Label>
+                    <FormControl fullWidth>
+                      <InputLabel id="hospital-select-label">Hospital</InputLabel>
+                      <Select
+                        labelId="hospital-select-label"
+                        id="hospital-select"
+                        value={doctorDetails.hospital}
+                        label="Hospital"
+                        onChange={(e) =>
+                          setDoctorDetails({ ...doctorDetails, hospital: e.target.value })
+                        }
+                      >
+                        {hospitalOptions.map((option) => (
+                          <MenuItem key={option.key} value={option.value}>
+                            {option.text}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                  </Form.Group>
+
+                  {/* Specialization Dropdown */}
+                  <Form.Group className="mb-3">
+                    <Form.Label>Specialization</Form.Label>
+                    <FormControl fullWidth>
+                      <InputLabel id="specialization-select-label">Specialization</InputLabel>
+                      <Select
+                        labelId="specialization-select-label"
+                        id="specialization-select"
+                        value={doctorDetails.specialization}
+                        label="Specialization"
+                        onChange={(e) =>
+                          setDoctorDetails({ ...doctorDetails, specialization: e.target.value })
+                        }
+                      >
+                        {specializationOptions.map((option) => (
+                          <MenuItem key={option.key} value={option.value}>
+                            {option.text}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                  </Form.Group>
+
+                  {/* Working Days Multi-select with smaller popup */}
+                  <Form.Group className="mb-3">
+                    <Form.Label>Working Days</Form.Label>
+                    <FormControl fullWidth>
+                      <InputLabel id="working-days-select-label">Working Days</InputLabel>
+                      <Select
+                        labelId="working-days-select-label"
+                        id="working-days-select"
+                        multiple
+                        value={doctorDetails.workingDays}
+                        label="Working Days"
+                        onChange={(e) =>
+                          setDoctorDetails({ ...doctorDetails, workingDays: e.target.value })
+                        }
+                        renderValue={(selected) => selected.join(', ')}
+                        MenuProps={{
+                          PaperProps: {
+                            style: {
+                              maxHeight: 200, // Max height for the popup
+                              width: 250,    // Max width for the popup
+                            },
+                          },
+                        }}
+                      >
+                        {daysOfWeek.map((option) => (
+                          <MenuItem key={option.key} value={option.value}>
+                            {option.text}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                  </Form.Group>
+
+                  {/* Working Hours Multi-select with smaller popup */}
+                  <Form.Group className="mb-3">
+                    <Form.Label>Working Hours</Form.Label>
+                    <FormControl fullWidth>
+                      <InputLabel id="working-hours-select-label">Working Hours</InputLabel>
+                      <Select
+                        labelId="working-hours-select-label"
+                        id="working-hours-select"
+                        multiple
+                        value={doctorDetails.workingHours}
+                        label="Working Hours"
+                        onChange={(e) =>
+                          setDoctorDetails({ ...doctorDetails, workingHours: e.target.value })
+                        }
+                        renderValue={(selected) => selected.join(', ')}
+                        MenuProps={{
+                          PaperProps: {
+                            style: {
+                              maxHeight: 200, 
+                              width: 250,    
+                            },
+                          },
+                        }}
+                      >
+                        {hours.map((option) => (
+                          <MenuItem key={option.key} value={option.value}>
+                            {option.text}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                  </Form.Group>
+
+                  <Button type="submit" variant="primary" className="w-100 mt-3">
+                    Save Changes
+                  </Button>
+                </Form>
+              </Card.Body>
+            </Card>
+          </Tab.Pane>
+
+          {/* NEW Doctor Load Tab - Modified to show only logged-in doctor's load */}
+          <Tab.Pane eventKey="doctorLoad">
+            <Card className="shadow-sm p-4 mb-4">
+              <Card.Body>
+                <Typography variant="h5" component="h2" className="text-center mb-4">
+                  <FaChartBar style={{ width: "40px", height: "35px", marginRight: "10px", color: '#007bff' }} />
+                  My Schedule Load - Day Wise
+                </Typography>
+
+                {loadingDoctorLoad ? (
+                  <Box className="d-flex justify-content-center align-items-center my-5" sx={{ minHeight: 200 }}>
+                    <CircularProgress size={50} />
+                    <Typography variant="h6" className="ms-3 text-muted">Loading your schedule data...</Typography>
+                  </Box>
+                ) : doctorLoadData ? (
+                  <Box sx={{ p: 3, borderRadius: '12px', mt: 4 }}> {/* Using Box instead of Paper for consistency with previous code */}
+                    <Typography variant="h6" component="h3" className="mb-3 text-center" sx={{ color: 'primary.main', fontWeight: 'bold' }}>
+                      Your Load Breakdown
+                    </Typography>
+                    <ResponsiveContainer width="100%" height={350}>
+                      <BarChart
+                        data={prepareChartData(doctorLoadData)}
+                        margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                        <XAxis dataKey="day" tickLine={false} axisLine={false} />
+                        <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
+                        <Tooltip cursor={{ fill: 'rgba(0, 0, 0, 0.05)' }} content={<CustomTooltip />} /> {/* Use CustomTooltip */}
+                        <Legend wrapperStyle={{ paddingTop: '20px' }} />
+                        <Bar dataKey="Confirmed" fill="#4CAF50" name="Confirmed">
+                          <LabelList dataKey="Confirmed" position="top" />
+                        </Bar>
+                        <Bar dataKey="Pending" fill="#FFC107" name="Pending">
+                          <LabelList dataKey="Pending" position="top" />
+                        </Bar>
+                        <Bar dataKey="Cancelled" fill="#F44336" name="Cancelled">
+                          <LabelList dataKey="Cancelled" position="top" />
+                        </Bar>
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </Box>
+                ) : (
+                  <Alert variant="info" className="mt-4 text-center">
+                    <FaChartBar className="me-2" /> No schedule load data available for your account.
+                  </Alert>
+                )}
+              </Card.Body>
+            </Card>
+          </Tab.Pane>
+        </Tab.Content>
+      </Tab.Container>
+    </Container>
+  );
+}
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\pages\Login.jsx ====================
+
+import {  useState } from "react";
+import {
+    Container,
+    Typography,
+    TextField,
+    Button,
+    Alert,
+    Box,
+} from "@mui/material";
+import { styled } from "@mui/system";
+import LoginService from "../services/loginService";
+import { useNavigate } from "react-router-dom";
+import hospitalImage from "../assets/hospital.png";
+import '../css/Login.css';
+
+const StyledContainer = styled(Box)(({ theme }) => ({
+    marginTop: "4em",
+    background: "linear-gradient(145deg, #e3f2fd, #bbdefb)",
+    padding: "40px",
+    borderRadius: "15px",
+    boxShadow: "0 20px 30px rgba(0,0,0,0.2)",
+    maxWidth: "600px", 
+    margin: "0 auto",
+    animation: "fadeIn 1s ease-out",
+    position: "relative",
+    overflow: "hidden",
+    "&::before": {
+        content: '""',
+        position: "absolute",
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        background: "linear-gradient(145deg, rgba(187,222,251,0.8), rgba(227,242,253,0.8))",
+        zIndex: -1,
+        animation: "pulse 6s infinite alternate",
+    },
+    [theme.breakpoints.down("sm")]: {
+        padding: "20px",
+        maxWidth: "90%",
+    },
+}));
+
+const roles = [
+    { key: "ad", value: "ADMIN", text: "Admin" },
+    { key: "pa", value: "PATIENT", text: "Patient" },
+    { key: "do", value: "DOCTOR", text: "Doctor" },
+];
+
+export default function Login({setLoggedIn}) {
+    const navigate = useNavigate();
+    const [formData, setFormData] = useState({
+        email: "",
+        password: "",
+        role: "",
+    });
+    const [errorMessage, setErrorMessage] = useState("");
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData({ ...formData, [name]: value });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            const loginService = new LoginService();
+            const response = await loginService.login({
+                email: formData.email,
+                password: formData.password
+            }); 
+            const userData = response.data; // { token, role, id }
+
+            // Store complete user info
+            localStorage.setItem("user", JSON.stringify(userData));
+            setLoggedIn(true);
+            alert("Login Successful!");
+
+            // Navigate based on backend role
+            switch (userData.role) {
+                case "ADMIN": navigate("/admin-home"); break;
+                case "PATIENT": navigate("/patient-home"); break;
+                case "DOCTOR": navigate("/doctor-home"); break;
+                default: setErrorMessage("Unknown role, cannot navigate."); break;
+            }
+        } catch (error) {
+            console.error(error);
+            if (error.response) {
+                if (error.response.status === 401) {
+                    setErrorMessage("Invalid credentials. Please check email/password.");
+                } else {
+                    setErrorMessage("An unexpected error occurred.");
+                }
+            } else {
+                setErrorMessage("Network error. Please try again.");
+            }
+        }
+    };
+
+
+    return (
+        <Container className="mt-4 mb-4">
+            <StyledContainer>
+                <Box className="header">
+                    <img src={hospitalImage} alt="Hospital Logo" className="logo" />
+                    <Typography variant="h5" component="h1" sx={{ mt: 2 }}>
+                        HealSync: Your Gateway to Better Healthcare Access
+                    </Typography>
+                </Box>
+                <Box component="form" onSubmit={handleSubmit} className="form">
+                    <TextField
+                        fullWidth
+                        label="Email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                    />
+
+                    <TextField
+                        fullWidth
+                        type="password"
+                        label="Password"
+                        name="password"
+                        value={formData.password}
+                        onChange={handleChange}
+                    />
+
+                    {errorMessage && (
+                        <Alert severity="error" sx={{ mt: 2 }}>
+                            {errorMessage}
+                        </Alert>
+                    )}
+
+                    <Button
+                        type="submit"
+                        variant="contained"
+                        fullWidth
+                        className="button"
+                    >
+                        Login
+                    </Button>
+
+                    <Box className="signupContainer">
+                        <Typography variant="body2">
+                            Don't have an account yet?{" "}
+                            <Button
+                                onClick={() => navigate("/register")}
+                                className="linkButton"
+                            >
+                                Sign Up!
+                            </Button>
+                        </Typography>
+                    </Box>
+                </Box>
+            </StyledContainer>
+        </Container>
+    );
+}
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\pages\PatientHome.jsx ====================
+
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import api from '../services/api';
+// React-Bootstrap Imports
+import Container from 'react-bootstrap/Container';
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
+import Card from 'react-bootstrap/Card';
+import Button from 'react-bootstrap/Button';
+import Form from 'react-bootstrap/Form';
+import Alert from 'react-bootstrap/Alert';
+import Modal from 'react-bootstrap/Modal';
+import Nav from 'react-bootstrap/Nav';
+import Tab from 'react-bootstrap/Tab';
+
+// Material-UI Imports (for specific components like Select/TextField if needed, or Typography)
+import FormControl from '@mui/material/FormControl';
+import InputLabel from '@mui/material/InputLabel';
+import Select from '@mui/material/Select';
+import MenuItem from '@mui/material/MenuItem';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box'; 
+import CircularProgress from '@mui/material/CircularProgress'; 
+
+// Icons (using react-icons for a mix, or you can use Material-UI Icons)
+import { FaArrowLeft, FaEdit, FaTrashAlt } from 'react-icons/fa';
+
+// Local Assets
+import HealSync from "../assets/HealSync.png";
+import health from "../assets/health.png"; 
+import timetable from "../assets/timetable.png";
+import ambulanceIcon from "../assets/ambulance.png";
+
+const PatientHome = () => {
+  const [userName, setUserName] = useState("");
+  const [patientId, setPatientId] = useState(null);
+  const [specialization, setSpecialization] = useState("");
+  const [doctors, setDoctors] = useState([]);
+  const [selectedDoctor, setSelectedDoctor] = useState(null);
+  const [selectedDay, setSelectedDay] = useState("");
+  const [selectedTime, setSelectedTime] = useState("");
+  const [appointmentSuccess, setAppointmentSuccess] = useState(false);
+  const [appointmentMessage, setAppointmentMessage] = useState("");
+  const [appointments, setAppointments] = useState([]);
+  const [specializationOptions, setSpecializationOptions] = useState([]);
+  const [workingDaysOptions, setWorkingDaysOptions] = useState([]);
+  const [workingHoursOptions, setWorkingHoursOptions] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const [editAppointment, setEditAppointment] = useState(null);
+  const [editDay, setEditDay] = useState("");
+  const [editTime, setEditTime] = useState("");
+
+  const [filteredTime, setFilteredTime] = useState([]);
+
+  const [ambulanceNumber, setAmbulanceNumber] = useState("");
+  const [ambulanceLocation, setAmbulanceLocation] = useState("");
+  const [ambulanceNotes, setAmbulanceNotes] = useState("");
+  const [ambulanceBookingSuccess, setAmbulanceBookingSuccess] = useState(false);
+  const [ambulanceMessage, setAmbulanceMessage] = useState("");
+
+  const navigate = useNavigate();
+
+    useEffect(() => {
+    const fetchPatientId = async (userId) => {
+        try {
+        const response = await api.get(`/auth/patientId-by-user/${userId}`);
+        setPatientId(response.data);
+        } catch (error) {
+        console.error("Failed to fetch patient ID:", error);
+        }
+    };
+
+    const userData = JSON.parse(localStorage.getItem("user"));
+    if (userData) {
+        setUserName(`${userData.firstName} ${userData.lastName}`);
+        fetchPatientId(userData.userId);
+    } else {
+        navigate("/");
+    }
+    }, [navigate]);
+
+
+    const fetchDoctors = async (specializationName) => {
+        setLoading(true);
+        try {
+            const response = await api.get(`/doctors/doctors`, {
+            params: { specializationName }
+            });
+            setDoctors(response.data);
+        } catch (error) {
+            console.error("Error occurred while fetching doctors:", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+  const handleEditAppointment = (appointment) => {
+    setEditAppointment(appointment);
+    setEditDay(appointment.day);
+    setEditTime(appointment.time);
+
+    const doctor = appointment.doctor;
+    const daysOptions = doctor.workingDays
+      ? doctor.workingDays.split(",").map((day) => ({
+          key: day,
+          text: day,
+          value: day,
+        }))
+      : [];
+    const hoursOptions = doctor.workingHours
+      ? doctor.workingHours.split(",").map((hour) => ({
+          key: hour,
+          text: hour,
+          value: hour,
+        }))
+      : [];
+
+    setWorkingDaysOptions(daysOptions);
+    setWorkingHoursOptions(hoursOptions);
+
+    setEditModalOpen(true);
+  };
+
+  useEffect(() => {
+    const fetchSpecializations = async () => {
+      try {
+        const response = await api.get('/specializations/all');
+        const options = response.data.map((specialization) => ({
+          key: specialization.id,
+          text: specialization.name,
+          value: specialization.name,
+        }));
+        setSpecializationOptions(options);
+      } catch (error) {
+        console.error("Error occurred while fetching specializations:", error);
+      }
+    };
+
+    fetchSpecializations();
+  }, []);
+
+  const fetchAppointments = async (patientId) => {
+    if (!patientId) {
+      console.warn("Patient ID is missing, cannot fetch appointments.");
+      return;
+    }
+    try {
+        const response = await api.get(`/appointments/patient/${patientId}`);
+        setAppointments(response.data);
+    } catch (error) {
+        console.error("An error occurred while fetching appointments:", error);
+    }
+  };
+
+  const handleSpecializationChange = (e) => { 
+    const value = e.target.value; 
+    setSpecialization(value);
+    fetchDoctors(value);
+    setSelectedDoctor(null);
+    setWorkingDaysOptions([]);
+    setFilteredTime([]);
+  };
+
+  const handleDoctorSelect = async (doctor) => {
+    setSelectedDoctor(doctor);
+    setSelectedDay("");
+    setSelectedTime("");
+    setAppointmentSuccess(false);
+    setAppointmentMessage("");
+
+    const daysOptions = doctor.workingDays ? doctor.workingDays.split(",").map((day) => ({
+        key: day,
+        text: day,
+        value: day,
+    })) : [];
+    const hoursOptions = doctor.workingHours ? doctor.workingHours.split(",").map((hour) => ({
+        key: hour,
+        text: hour,
+        value: hour,
+    })) : [];
+    setWorkingDaysOptions(daysOptions);
+    setWorkingHoursOptions(hoursOptions);
+  };
+
+  const handleDaySelect = (day) => {
+    setSelectedDay(day);
+    setSelectedTime("");
+    setAppointmentSuccess(false);
+    setAppointmentMessage("");
+  };
+
+  const handleTimeSelect = (time) => {
+    setSelectedTime(time);
+    setAppointmentSuccess(false);
+    setAppointmentMessage("");
+  };
+
+  const handleDeleteAppointment = async (appointmentId) => {
+    if (!window.confirm("Are you sure you want to delete this appointment?")) {
+      return;
+    }
+    try {
+      const response = await api.delete(`/auth/appointments/delete/${appointmentId}`);
+      if (response.status === 200) {
+        alert("Your appointment has been successfully deleted.");
+        setAppointments(
+          appointments.filter((appointment) => appointment.id !== appointmentId)
+        );
+      }
+    } catch (error) {
+      console.error("An error occurred while deleting the appointment:", error);
+    }
+  };
+
+  function getStatusColor(status) {
+    switch ((status || "").toLowerCase()) {
+      case "pending":
+        return "warning"; 
+      case "confirmed":
+        return "success"; 
+      case "cancelled":
+        return "danger"; 
+      default:
+        return "secondary"; 
+    }
+  }
+
+  const handleAppointmentRequest = async () => {
+    setAppointmentSuccess(false);
+    setAppointmentMessage("");
+
+    if (!patientId) {
+      setAppointmentMessage("User information (Patient ID) could not be loaded. Please log in again.");
+      return;
+    }
+
+    if (!selectedDay || !selectedTime || !selectedDoctor) {
+      setAppointmentMessage("Please select a doctor, day, and time for your appointment.");
+      return;
+    }
+
+    try {
+        const availabilityCheckData = {
+            doctorId: selectedDoctor.id,
+            day: selectedDay,
+            time: selectedTime,
+        };
+        const availabilityResponse = await api.post(
+            "/appointments/check-availability",
+            availabilityCheckData
+        );
+
+        if (availabilityResponse.data) {
+            const appointmentData = {
+            doctorId: selectedDoctor.id,
+            patientId: patientId,
+            day: selectedDay,
+            time: selectedTime,
+            };
+            console.log("appointmentData",appointmentData)
+            const appointmentResponse = await api.post(
+                "/appointments/create",
+                appointmentData
+            );
+
+            if (appointmentResponse.status === 200 || appointmentResponse.status === 201) {
+                setAppointmentSuccess(true);
+                setAppointmentMessage("Your appointment has been saved successfully!");
+                fetchAppointments(patientId);
+                setSelectedDoctor(null);
+                setSpecialization("");
+                setSelectedDay("");
+                setSelectedTime("");
+            }
+        } else {
+            setAppointmentSuccess(false);
+            setAppointmentMessage(availabilityResponse.data || "Doctor is not available at this time.");
+        }
+    } catch (error) {
+      console.error("Error during appointment request:", error);
+      setAppointmentSuccess(false);
+      let msg = "An unknown error occurred. Please try again.";
+      if (error.response) {
+        if (typeof error.response.data === 'string') {
+            msg = error.response.data;
+        } else if (error.response.data && error.response.data.message) {
+            msg = error.response.data.message;
+        } else if (error.response.data) {
+            msg = JSON.stringify(error.response.data);
+        }
+        setAppointmentMessage(`Booking failed: ${msg}`);
+      } else if (error.request) {
+        setAppointmentMessage("No response from server. Please check your network connection or try again later.");
+      } else {
+        setAppointmentMessage(`An error occurred: ${error.message}. Please try again.`);
+      }
+    }
+  };
+
+  const handleUpdateAppointment = async () => {
+    if (!editAppointment || !editDay || !editTime) {
+      alert("Please select a day and time for the update.");
+      return;
+    }
+
+    try {
+        const availabilityResponse = await api.post('/appointments/check-availability', {
+            doctorId: editAppointment.doctor.id,
+            day: editDay,
+            time: editTime,
+        });
+
+
+    if (availabilityResponse.data) {
+        const response = await api.put(
+            `/appointments/update/${editAppointment.id}?day=${editDay}&time=${editTime}`
+        );
+
+        if (response.status === 200) {
+            alert("Appointment successfully updated.");
+            setEditModalOpen(false);
+            fetchAppointments(patientId);
+        }
+      } else {
+          alert("The doctor is not available at this time for the update.");
+      }
+    } catch (error) {
+      console.error("An error occurred while updating the appointment:", error);
+      let errorMessage = "An unknown error occurred during update. Please try again.";
+      if (error.response) {
+        if (typeof error.response.data === 'string') {
+            errorMessage = error.response.data;
+        } else if (error.response.data && error.response.data.message) {
+            errorMessage = error.response.data.message;
+        } else if (error.response.data) {
+            errorMessage = JSON.stringify(error.response.data);
+        }
+        if (error.response.status === 400) {
+          alert(`Update failed: ${errorMessage || "The doctor is not available at this time for the update."}`);
+        } else {
+          alert(`An unexpected error occurred during update (Status: ${error.response.status}): ${errorMessage}`);
+        }
+      } else if (error.request) {
+        alert("No response from server during update. Please check your network connection.");
+      } else {
+        alert(`An error occurred during update: ${error.message}.`);
+      }
+    }
+  };
+
+  const handleAmbulanceBooking = async () => {
+    setAmbulanceBookingSuccess(false);
+    setAmbulanceMessage("");
+
+    if (!patientId) {
+      setAmbulanceMessage("User information (Patient ID) could not be loaded. Please log in again.");
+      return;
+    }
+
+    if (!ambulanceLocation) {
+      setAmbulanceMessage("Please provide your current location to book an ambulance.");
+      return;
+    }
+
+    try {
+        const ambulanceData = {
+            patientId: patientId,
+            ambulanceNumber: ambulanceNumber,
+            location: ambulanceLocation,
+            notes: ambulanceNotes,
+        };
+
+        const response = await api.post(
+            "/api/ambulance-bookings/book",
+            ambulanceData
+        );
+
+
+        if (response.status === 200 || response.status === 201) {
+            setAmbulanceBookingSuccess(true);
+            setAmbulanceMessage("Your ambulance request has been sent successfully!");
+            setAmbulanceNumber("");
+            setAmbulanceLocation("");
+            setAmbulanceNotes("");
+        }
+    } catch (error) {
+      console.error("Error during ambulance booking:", error);
+      setAmbulanceBookingSuccess(false);
+      let msg = "An unknown error occurred. Please try again.";
+      if (error.response) {
+        if (typeof error.response.data === 'string') {
+            msg = error.response.data;
+        } else if (error.response.data && error.response.data.message) {
+            msg = error.response.data.message;
+        } else if (error.response.data) {
+            msg = JSON.stringify(error.response.data);
+        }
+        setAmbulanceMessage(`Failed to book ambulance: ${msg}`);
+      } else if (error.request) {
+        setAmbulanceMessage("No response from server for ambulance booking. Please check your network connection.");
+      } else {
+        setAmbulanceMessage(`An error occurred during ambulance request: ${error.message}.`);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (specialization) {
+      fetchDoctors(specialization);
+    } else {
+      setDoctors([]);
+    }
+  }, [specialization]);
+
+  useEffect(() => {
+    if (patientId) {
+      fetchAppointments(patientId);
+    }
+  }, [patientId]);
+
+
+   const fetchFilteredTimes = async () => {
+        if (selectedDoctor && !selectedDoctor.id) return;
+        try {
+            const response = await api.post("/appointments/get-filtered-time", {
+                doctorId: selectedDoctor.id,
+                day: selectedDay,
+            });
+
+            setFilteredTime(response.data);
+        } catch (error) {
+            console.error("Error fetching filtered times:", error);
+        }
+    };
+
+  useEffect(()=>{
+    if(selectedDoctor && selectedDoctor.id && selectedDay){
+        fetchFilteredTimes();
+    }
+    setSelectedTime("");
+    setAppointmentSuccess(false);
+  }, [selectedDay])
+
+  return (
+    <Container className="my-4">
+      {/* Header Row */}
+      <Row className="align-items-center mb-3">
+        <Col xs={4} className="text-start">
+          <img src={HealSync} alt="HealSync Logo" style={{ maxWidth: "150px" }} />
+        </Col>
+        <Col xs={4} className="text-center">
+          <Typography variant="h4" component="h1" className="mb-0">
+            Welcome, {userName}!
+          </Typography>
+        </Col>
+      </Row>
+
+      {/* Tabs */}
+      <Tab.Container defaultActiveKey="searchAppointment">
+        <Nav variant="tabs" className="mb-3">
+          <Nav.Item>
+            <Nav.Link eventKey="searchAppointment">Search Appointment</Nav.Link>
+          </Nav.Item>
+          <Nav.Item>
+            <Nav.Link eventKey="yourAppointments">Your Appointments</Nav.Link>
+          </Nav.Item>
+          <Nav.Item>
+            <Nav.Link eventKey="bookAmbulance">Book Ambulance</Nav.Link>
+          </Nav.Item>
+        </Nav>
+
+        <Tab.Content>
+          {/* Search Appointment Tab */}
+          <Tab.Pane eventKey="searchAppointment">
+            <Card className="shadow-sm p-4 mb-4">
+              <Card.Body>
+                <Typography variant="h5" component="h2" className="text-center mb-4">
+                  Search Appointment <img src={health} alt="stethoscope logo" style={{ width: "40px", height: "35px", marginLeft: "10px" }} />
+                </Typography>
+
+                <FormControl fullWidth margin="normal">
+                  <InputLabel id="specialization-select-label">Select Specialization</InputLabel>
+                  <Select
+                    labelId="specialization-select-label"
+                    id="specialization-select"
+                    value={specialization}
+                    label="Select Specialization"
+                    onChange={handleSpecializationChange}
+                  >
+                    {specializationOptions.map((option) => (
+                      <MenuItem key={option.key} value={option.value}>
+                        {option.text}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+
+                {loading ? (
+                  <Box className="d-flex justify-content-center my-4">
+                    <CircularProgress />
+                    <Typography variant="body1" className="ms-2">Loading Doctors...</Typography>
+                  </Box>
+                ) : (
+                  <Row xs={1} md={2} lg={3} className="g-4 mt-3">
+                    {doctors.length === 0 ? (
+                        <Col>
+                            <Alert variant="info">
+                            {specialization === "" ? "Select specialization" : "No doctor found for this specialization."}
+                            </Alert>
+                        </Col>
+                    ) : (
+                      doctors.map((doctor) => (
+                        <Col key={doctor.id}>
+                          <Card
+                            className="h-100 shadow-sm doctor-card"
+                            style={{ cursor: "pointer", transition: "transform 0.3s ease, box-shadow 0.3s ease" }}
+                            onClick={() => handleDoctorSelect(doctor)}
+                          >
+                            <Card.Body>
+                              <Card.Title className="text-success fw-bold fs-4">
+                                Dr. {doctor.user.firstName} {doctor.user.lastName}
+                              </Card.Title>
+                              <Card.Subtitle className="mb-2 text-muted fs-6">
+                                {doctor.specialization.name}
+                              </Card.Subtitle>
+                              <Card.Text>
+                                <strong>Hospital:</strong> {doctor.hospital ? doctor.hospital.name : "N/A"}<br />
+                                <strong>Working Days:</strong> {doctor.workingDays || "N/A"}<br />
+                                <strong>Working Hours:</strong> {doctor.workingHours || "N/A"}
+                              </Card.Text>
+                            </Card.Body>
+                            <Card.Footer className="d-flex justify-content-between align-items-center text-success fw-bold">
+                              Request Appointment <FaArrowLeft className="rotate-180" />
+                            </Card.Footer>
+                          </Card>
+                        </Col>
+                      ))
+                    )}
+                  </Row>
+                )}
+
+                {selectedDoctor && (
+                  <Card className="shadow-sm p-4 mt-4">
+                    <Card.Body>
+                      <Typography variant="h6" component="h3" className="text-center mb-4">
+                        Make an Appointment with Dr. {selectedDoctor.user.firstName}{" "}
+                        {selectedDoctor.user.lastName}
+                      </Typography>
+
+                      {appointmentMessage && (
+                        <Alert variant={appointmentSuccess ? "success" : "warning"}>
+                          {appointmentSuccess ? "Appointment Request Sent" : "Appointment Failed"}: {appointmentMessage}
+                        </Alert>
+                      )}
+
+                      <Form>
+                        <Form.Group className="mb-3">
+                          <Form.Label>Select a day</Form.Label>
+                          <div className="d-flex flex-wrap gap-2">
+                            {workingDaysOptions.length > 0 ? (
+                              workingDaysOptions.map((option) => (
+                                <Button
+                                  key={option.value}
+                                  variant={selectedDay === option.value ? "primary" : "light"}
+                                  onClick={() => handleDaySelect(option.value)}
+                                >
+                                  {option.text}
+                                </Button>
+                              ))
+                            ) : (
+                              <Alert variant="info" className="w-100">No working days available for this doctor.</Alert>
+                            )}
+                          </div>
+                        </Form.Group>
+
+                        <Form.Group className="mb-3">
+                          <Form.Label>Select an hour</Form.Label>
+                          <div className="d-flex flex-wrap gap-2">
+                            {filteredTime.length > 0 ? (
+                              filteredTime.map((option) => (
+                                <Button
+                                  key={option}
+                                  variant={selectedTime === option ? "primary" : "light"}
+                                  onClick={() => handleTimeSelect(option)}
+                                >
+                                  {option}
+                                </Button>
+                              ))
+                            ) : (
+                              <Alert variant="info" className="w-100">Select a day to get available time slots.</Alert>
+                            )}
+                          </div>
+                        </Form.Group>
+
+                        <Button
+                          type="button"
+                          variant="primary"
+                          className="w-100 mt-3"
+                          onClick={handleAppointmentRequest}
+                          disabled={!selectedDay || !selectedTime}
+                        >
+                          Book Appointment
+                        </Button>
+                      </Form>
+                    </Card.Body>
+                  </Card>
+                )}
+              </Card.Body>
+            </Card>
+          </Tab.Pane>
+
+          {/* Your Appointments Tab */}
+          <Tab.Pane eventKey="yourAppointments">
+            <Card className="shadow-sm p-4 mb-4">
+              <Card.Body>
+                <Typography variant="h5" component="h2" className="text-center mb-4">
+                  Your Appointments <img src={timetable} alt="timetable logo" style={{ width: "40px", height: "35px", marginLeft: "10px" }} />
+                </Typography>
+
+                {!appointments || appointments.length === 0 ? (
+                  <Alert variant="info">No appointments found</Alert>
+                ) : (
+                  <Row xs={1} md={2} lg={3} className="g-4">
+                    {Array.isArray(appointments) && appointments.map((appointment) => (
+                      <Col key={appointment.id}>
+                        <Card className="h-100 shadow-sm appointment-card">
+                          <Card.Body>
+                            <Card.Title className="fs-5">
+                              {appointment.day} at {appointment.time}
+                            </Card.Title>
+                            <Card.Text>
+                              <strong>Doctor:</strong> Dr.{" "}
+                              {appointment.doctor.user.firstName}{" "}
+                              {appointment.doctor.user.lastName}<br />
+                              <strong>Hospital:</strong>{" "}
+                              {appointment.doctor.hospital ? appointment.doctor.hospital.name : "N/A"}<br />
+                              <strong>Clinic:</strong>{" "}
+                              {appointment.doctor.specialization ? appointment.doctor.specialization.name : "N/A"}
+                            </Card.Text>
+                          </Card.Body>
+                          <Card.Footer className="d-flex justify-content-between align-items-center">
+                            <Button
+                              variant="danger"
+                              size="sm"
+                              onClick={() => handleDeleteAppointment(appointment.id)}
+                            >
+                              <FaTrashAlt />
+                            </Button>
+                            <Button
+                              variant="info"
+                              size="sm"
+                              onClick={() => handleEditAppointment(appointment)}
+                            >
+                              <FaEdit />
+                            </Button>
+                            <span className={`badge bg-${getStatusColor(appointment.status)}`}>
+                              {appointment.status}
+                            </span>
+                          </Card.Footer>
+                        </Card>
+                      </Col>
+                    ))}
+                  </Row>
+                )}
+              </Card.Body>
+            </Card>
+          </Tab.Pane>
+
+          {/* Book Ambulance Tab */}
+          <Tab.Pane eventKey="bookAmbulance">
+            <Card className="shadow-sm p-4 mb-4">
+              <Card.Body>
+                <Typography variant="h5" component="h2" className="text-center mb-4">
+                  Book Ambulance <img src={ambulanceIcon} alt="ambulance logo" style={{ width: "40px", height: "35px", marginLeft: "10px" }} />
+                </Typography>
+
+                <Form>
+                  {ambulanceMessage && (
+                    <Alert variant={ambulanceBookingSuccess ? "success" : "warning"}>
+                      {ambulanceBookingSuccess ? "Ambulance Request Sent" : "Ambulance Request Failed"}: {ambulanceMessage}
+                    </Alert>
+                  )}
+
+                  <Form.Group className="mb-3">
+                    <Form.Label>Ambulance Number (Optional)</Form.Label>
+                    <Form.Control
+                      type="text"
+                      placeholder="e.g., AB1234"
+                      value={ambulanceNumber}
+                      onChange={(e) => setAmbulanceNumber(e.target.value)}
+                    />
+                  </Form.Group>
+
+                  <Form.Group className="mb-3">
+                    <Form.Label>Current Location <span className="text-danger">*</span></Form.Label>
+                    <Form.Control
+                      type="text"
+                      placeholder="e.g., 123 Main St, City"
+                      value={ambulanceLocation}
+                      onChange={(e) => { setAmbulanceLocation(e.target.value); setAmbulanceBookingSuccess(false); setAmbulanceMessage(""); }}
+                      required
+                    />
+                  </Form.Group>
+
+                  <Form.Group className="mb-3">
+                    <Form.Label>Additional Notes (Optional)</Form.Label>
+                    <Form.Control
+                      as="textarea"
+                      rows={3}
+                      placeholder="e.g., Patient has difficulty breathing."
+                      value={ambulanceNotes}
+                      onChange={(e) => setAmbulanceNotes(e.target.value)}
+                    />
+                  </Form.Group>
+
+                <Button
+                    variant="primary"
+                    className="w-100 mt-3"
+                    onClick={handleAmbulanceBooking}
+                    disabled={!ambulanceLocation}
+                  >
+                    Request Ambulance
+                  </Button>
+                </Form>
+              </Card.Body>
+            </Card>
+          </Tab.Pane>
+        </Tab.Content>
+      </Tab.Container>
+
+      {/* Edit Appointment Modal */}
+      <Modal show={editModalOpen} onHide={() => setEditModalOpen(false)} centered>
+        <Modal.Header closeButton>
+          <Modal.Title>Edit Appointment</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Form>
+            <Form.Group className="mb-3">
+              <Form.Label>Select Day</Form.Label>
+              <div className="d-flex flex-wrap gap-2">
+                {workingDaysOptions.length > 0 ? (
+                  workingDaysOptions.map((option) => (
+                    <Button
+                      key={option.value}
+                      variant={editDay === option.value ? "primary" : "light"}
+                      onClick={() => setEditDay(option.value)}
+                    >
+                      {option.text}
+                    </Button>
+                  ))
+                ) : (
+                  <Alert variant="info" className="w-100">No working days available for this doctor.</Alert>
+                )}
+              </div>
+            </Form.Group>
+
+            <Form.Group className="mb-3">
+              <Form.Label>Select Time</Form.Label>
+              <div className="d-flex flex-wrap gap-2">
+                {workingHoursOptions.length > 0 ? (
+                  workingHoursOptions.map((option) => (
+                    <Button
+                      key={option.value}
+                      variant={editTime === option.value ? "primary" : "light"}
+                      onClick={() => setEditTime(option.value)}
+                    >
+                      {option.text}
+                    </Button>
+                  ))
+                ) : (
+                  <Alert variant="info" className="w-100">No working hours available for this doctor.</Alert>
+                )}
+              </div>
+            </Form.Group>
+          </Form>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={() => setEditModalOpen(false)}>
+            Cancel
+          </Button>
+          <Button variant="success" onClick={handleUpdateAppointment} disabled={!editDay || !editTime}>
+            Save Changes
+          </Button>
+        </Modal.Footer>
+      </Modal>
+    </Container>
+  );
+};
+
+export default PatientHome;
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\pages\Register.jsx ====================
+
+import React, { useEffect, useState } from "react";
+import {
+  Box,
+  Button,
+  TextField,
+  Typography,
+  Alert,
+  MenuItem,
+  FormControl,
+  InputLabel,
+  Select,
+} from "@mui/material";
+import { styled } from "@mui/system";
+import { useNavigate } from "react-router-dom";
+import RegisterService from "../services/registerService";
+import api from '../services/api';
+import hospitalImage from "../assets/hospital.png";
+import { Container } from "react-bootstrap";  
+
+// Styled Box with responsive padding
+const StyledContainer = styled(Box)(({ theme }) => ({
+  marginTop: "4em",
+  background: "linear-gradient(145deg, #e3f2fd, #bbdefb)",
+  padding: "40px",
+  borderRadius: "15px",
+  boxShadow: "0 20px 30px rgba(0,0,0,0.2)",
+  maxWidth: "600px", 
+  margin: "0 auto",
+  animation: "fadeIn 1s ease-out",
+  "@keyframes fadeIn": {
+    "0%": { opacity: 0 },
+    "100%": { opacity: 1 },
+  },
+  [theme.breakpoints.down("sm")]: {
+    padding: "20px",
+    maxWidth: "90%",  
+  },
+}));
+
+
+const StyledTextField = styled(TextField)({
+  "& .MuiOutlinedInput-root": {
+    borderRadius: "50px",
+    padding: "0px 15px",
+    marginBottom: "20px",
+    "& fieldset": { borderColor: "#ccc" },
+    "&:hover fieldset": { borderColor: "#ccc" },
+    "&.Mui-focused fieldset": { borderColor: "#ccc" },
+  },
+  "& .MuiInputLabel-root": { paddingLeft: "10px" },
+  "& .MuiInputBase-input": { padding: "15px 0" },
+});
+
+const StyledSelect = styled(Select)({
+  "& .MuiOutlinedInput-root": {
+    borderRadius: "50px",
+    padding: "0px 15px",
+    marginBottom: "20px",
+    "& fieldset": { borderColor: "#ccc" },
+    "&:hover fieldset": { borderColor: "#ccc" },
+    "&.Mui-focused fieldset": { borderColor: "#ccc" },
+  },
+  "& .MuiInputLabel-root": { paddingLeft: "10px" },
+});
+
+const roles = [
+  { key: "ad", value: "ADMIN", text: "ADMIN" },
+  { key: "pa", value: "PATIENT", text: "PATIENT" },
+  { key: "do", value: "DOCTOR", text: "DOCTOR" },
+];
+
+const genders = [
+  { key: "ma", value: "MALE", text: "MALE" },
+  { key: "fe", value: "FEMALE", text: "FEMALE" },
+];
+
+export default function Register() {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+    firstName: "",
+    lastName: "",
+    role: "",
+    gender: "",
+  });
+  const [errorMessage, setErrorMessage] = useState("");
+  const [specializationOptions, setSpecializationOptions] = useState([]);
+  const [specialization, setSpecialization] = useState("");
+
+    useEffect(() => {
+    api.get("/specializations/all")
+        .then((response) => {
+        const options = response.data.map((spec) => ({
+            key: spec.id,
+            text: spec.name,
+            value: spec.id,
+        }));
+        setSpecializationOptions(options);
+        })
+        .catch((error) => {
+        console.error("Error loading specializations:", error);
+        });
+    }, []);
+
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
+  const handleRoleChange = (event) => {
+    setFormData({ ...formData, role: event.target.value });
+  };
+
+  const handleGenderChange = (event) => {
+    setFormData({ ...formData, gender: event.target.value });
+  };
+
+  const handleSpecializationChange = (event) => {
+    setSpecialization(event.target.value);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const registerService = new RegisterService();
+
+    try {
+      const updatedFormData = { ...formData };
+      if (formData.role === "DOCTOR") {
+        updatedFormData.specializationId = specialization;
+      }
+
+      const response = await registerService.saveUser(updatedFormData);
+
+      if (response.status === 200) {
+        alert("Registration Successful!");
+        navigate("/");
+      } else {
+        setErrorMessage("Registration Failed. Please try again.");
+      }
+    } catch (error) {
+      console.error("Registration error:", error);
+      setErrorMessage("An error occurred during registration. Please try again.");
+    }
+  };
+
+  return (
+    <Container className="mt-4 mb-4">
+      <StyledContainer>
+        <Typography
+          variant="h4"
+          align="center"
+          sx={{
+            fontFamily: "Arial, sans-serif",
+            fontWeight: "bold",
+            color: "#333",
+            marginBottom: "25px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+          }}
+        >
+          <img
+            src={hospitalImage}
+            alt="Hospital Logo"
+            style={{ marginBottom: "10px", width: "60px", height: "60px" }}
+          />
+          <span>HealSync: Unified Care</span>
+        </Typography>
+        <Box component="form" onSubmit={handleSubmit} sx={{ width: "100%", marginTop: "20px", marginBottom: "20px" }}>
+          <StyledTextField
+            label="E-mail"
+            placeholder="E-mail"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            fullWidth
+            margin="normal"
+            variant="outlined"
+          />
+          <StyledTextField
+            label="Password"
+            type="password"
+            placeholder="Password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+            fullWidth
+            margin="normal"
+            variant="outlined"
+          />
+          <FormControl fullWidth margin="normal" sx={{ marginBottom: "20px" }}>
+            <InputLabel id="gender-label">Select Gender</InputLabel>
+            <StyledSelect
+              labelId="gender-label"
+              id="gender-select"
+              value={formData.gender}
+              label="Gender"
+              onChange={handleGenderChange}
+              name="gender"
+              displayEmpty
+            >
+              <MenuItem value="" disabled></MenuItem>
+              {genders.map((option) => (
+                <MenuItem key={option.key} value={option.value}>
+                  {option.text}
+                </MenuItem>
+              ))}
+            </StyledSelect>
+          </FormControl>
+          <StyledTextField
+            label="First Name"
+            placeholder="First Name"
+            name="firstName"
+            value={formData.firstName}
+            onChange={handleChange}
+            fullWidth
+            margin="normal"
+            variant="outlined"
+          />
+          <StyledTextField
+            label="Last Name"
+            placeholder="Last Name"
+            name="lastName"
+            value={formData.lastName}
+            onChange={handleChange}
+            fullWidth
+            margin="normal"
+            variant="outlined"
+          />
+          <FormControl fullWidth margin="normal" sx={{ marginBottom: "20px" }}>
+            <InputLabel id="role-label">Select Role</InputLabel>
+            <StyledSelect
+              labelId="role-label"
+              id="role-select"
+              value={formData.role}
+              label="Role"
+              onChange={handleRoleChange}
+              name="role"
+              displayEmpty
+            >
+              {roles.map((option) => (
+                <MenuItem key={option.key} value={option.value}>
+                  {option.text}
+                </MenuItem>
+              ))}
+            </StyledSelect>
+          </FormControl>
+
+          {formData.role === "DOCTOR" && (
+            <FormControl fullWidth margin="normal" sx={{ marginBottom: "20px" }}>
+              <InputLabel id="specialization-label">Specialization</InputLabel>
+              <StyledSelect
+                labelId="specialization-label"
+                id="specialization-select"
+                value={specialization}
+                label="Specialization"
+                onChange={handleSpecializationChange}
+                name="specialization"
+                displayEmpty
+              >
+                <MenuItem value="" disabled>Select Specialization</MenuItem>
+                {specializationOptions.map((option) => (
+                  <MenuItem key={option.key} value={option.value}>
+                    {option.text}
+                  </MenuItem>
+                ))}
+              </StyledSelect>
+            </FormControl>
+          )}
+
+          {errorMessage && (
+            <Alert severity="error" sx={{ mb: 2 }}>
+              {errorMessage}
+            </Alert>
+          )}
+          <Button
+            type="submit"
+            variant="contained"
+            fullWidth
+            size="large"
+            sx={{
+              borderRadius: "50px",
+              background: "#388e3c",
+              color: "#fff",
+              padding: "15px",
+              fontWeight: "bold",
+              marginTop: "20px",
+              "&:hover": { background: "#2c6b2f" },
+            }}
+          >
+            Submit
+          </Button>
+        </Box>
+        <Box sx={{ marginTop: "15px", textAlign: "center" }}>
+          <Typography variant="body2">
+            Already have an account?
+            <Typography
+              component="span"
+              onClick={() => navigate("/")}
+              sx={{
+                color: "#388e3c",
+                cursor: "pointer",
+                textDecoration: "underline",
+                fontWeight: "bold",
+                ml: 0.5,
+              }}
+            >
+              Sign In!
+            </Typography>
+          </Typography>
+        </Box>
+      </StyledContainer>
+    </Container>
+  );
+}
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\services\api.js ====================
+
+import axios from 'axios';
+
+const api = axios.create({
+  baseURL: 'http://localhost:8080',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+// Attach token automatically to every request
+api.interceptors.request.use((config) => {
+    const isLoginRequest = config.url.endsWith("/auth/login");
+    if (!isLoginRequest) {
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user && user.token) {
+            config.headers.Authorization = `Bearer ${user.token}`;
+        }
+    }
+  return config;
+}, (error) => Promise.reject(error));
+
+export default api;
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\services\loginService.js ====================
+
+import axios from "axios";
+import api from './api';
+export default class LoginService {
+    login(userData) {
+        return api.post('/auth/login', userData);
+    }
+}
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\services\registerService.js ====================
+
+import api from "./api";
+export default class RegisterService {
+    saveUser(userData) {
+        return api.post('/auth/registration', userData);
+    }
+}
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\App.css ====================
+
+.App {
+  text-align: center;
+}
+
+
+
+
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\App.js ====================
+
+import React, { useEffect,useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import 'semantic-ui-css/semantic.min.css'; // Keep this line for Semantic UI styles
+import 'bootstrap/dist/css/bootstrap.min.css'; // Ensure Bootstrap styles are imported
+import './App.css'; // Import your custom styles
+
+// Import the new Header and Footer components
+import Header from './components/Header';
+import Footer from './components/Footer';
+
+// Import your page components
+import Login from './pages/Login';
+import Register from './pages/Register';
+import AdminHome from './pages/AdminHome';
+import DoctorHome from './pages/DoctorHome';
+import PatientHome from './pages/PatientHome';
+import AmbulanceBooking from './pages/AmbulanceBooking'; // This component is imported but not used in routes
+import AddAmbulance from './pages/AddAmbulance';
+import BookAmbulance from './pages/BookAmbulance';
+
+// import ChecktokenExpirationCheck from './pages/TokenExpired';
+import { checkTokenValidity } from './pages/checkTokenValidity';
+import { jwtDecode } from "jwt-decode";
+
+function App() {
+        const [loggedIn, setLoggedIn] = useState(() => {
+            // Initializing loggedIn by checking localStorage token validity on mount
+            const user = JSON.parse(localStorage.getItem("user"));
+            if (!user || !user.token) return false;
+            try {
+                const decoded = jwtDecode(user.token);
+                const now = Date.now() / 1000;
+                return decoded.exp && decoded.exp > now;
+            } catch {
+                return false;
+            }
+        });
+
+        useEffect(() => {
+            if (!loggedIn) return;
+
+            const logout = () => {
+            setLoggedIn(false);
+            window.location.href = "/";
+            };
+
+            checkTokenValidity(logout); 
+
+            const interval = setInterval(() => checkTokenValidity(logout), 10 * 1000);
+
+            return () => clearInterval(interval);
+        }, [loggedIn]);
+
+    return (
+    <Router>
+      {/* Flex container to push footer to the bottom */}
+      <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+        <Header loggedIn={loggedIn} setLoggedIn={setLoggedIn} /> {/* Header will appear on all pages */}
+
+        <main style={{ flexGrow: 1 }}> {/* Main content area will grow to fill space */}
+          <Routes>
+            <Route path="/" element={<Login setLoggedIn={setLoggedIn}/>} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/admin-home" element={<AdminHome />} />
+            <Route path="/patient-home" element={<PatientHome />} />
+            <Route path="/doctor-home" element={<DoctorHome />} />
+            <Route path="/admin/add-ambulance" element={<AddAmbulance />} />
+            <Route path="/book-ambulance" element={<BookAmbulance />} />
+            {/* Add more routes for your other pages here */}
+          </Routes>
+        </main>
+
+        <Footer /> {/* Footer will appear on all pages */}
+      </div>
+    </Router>
+  );
+}
+
+export default App;
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\App.test.js ====================
+
+import { render, screen } from '@testing-library/react';
+import App from './App';
+
+test('renders learn react link', () => {
+  render(<App />);
+  const linkElement = screen.getByText(/learn react/i);
+  expect(linkElement).toBeInTheDocument();
+});
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\index.css ====================
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\index.js ====================
+
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import App from './App';
+import reportWebVitals from './reportWebVitals';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import { BrowserRouter as Router } from "react-router-dom";
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+reportWebVitals();
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\reportWebVitals.js ====================
+
+const reportWebVitals = onPerfEntry => {
+  if (onPerfEntry && onPerfEntry instanceof Function) {
+    import('web-vitals').then(({ getCLS, getFID, getFCP, getLCP, getTTFB }) => {
+      getCLS(onPerfEntry);
+      getFID(onPerfEntry);
+      getFCP(onPerfEntry);
+      getLCP(onPerfEntry);
+      getTTFB(onPerfEntry);
+    });
+  }
+};
+
+export default reportWebVitals;
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\src\setupTests.js ====================
+
+// jest-dom adds custom jest matchers for asserting on DOM nodes.
+// allows you to do things like:
+// expect(element).toHaveTextContent(/react/i)
+// learn more: https://github.com/testing-library/jest-dom
+import '@testing-library/jest-dom';
+
+==================== C:\Users\user\Downloads\HealSync-master\HealSync-master\frontend\package.json ====================
+
+{
+  "name": "login-register",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@emotion/react": "^11.13.3",
+    "@emotion/styled": "^11.13.0",
+    "@mui/icons-material": "^6.1.6",
+    "@mui/material": "^6.1.6",
+    "@react-native-community/masked-view": "^0.1.11",
+    "@react-navigation/native": "^6.1.18",
+    "@react-navigation/stack": "^6.4.1",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "axios": "^1.9.0",
+    "bootstrap": "^5.3.7",
+    "framer-motion": "^11.11.17",
+    "jwt-decode": "^4.0.0",
+    "react": "^18.3.1",
+    "react-bootstrap": "^2.10.10",
+    "react-datepicker": "^7.5.0",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.5.0",
+    "react-native": "^0.76.1",
+    "react-native-gesture-handler": "^2.20.2",
+    "react-native-reanimated": "^3.16.1",
+    "react-native-safe-area-context": "^4.14.0",
+    "react-native-screens": "^3.35.0",
+    "react-router-bootstrap": "^0.26.3",
+    "react-router-dom": "^6.27.0",
+    "react-scripts": "5.0.1",
+    "react-toastify": "^10.0.6",
+    "recharts": "^3.1.2",
+    "semantic-ui-css": "^2.5.0",
+    "semantic-ui-react": "^2.1.5",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11"
+  }
+}
