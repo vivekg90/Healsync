@@ -6,6 +6,7 @@ import { jwtDecode } from 'jwt-decode';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
+import DeveloperSplash from './components/DeveloperSplash';
 
 import LandingPage from './pages/LandingPage';
 import DoctorProfilePage from './pages/DoctorProfilePage';
@@ -46,6 +47,7 @@ export default function App() {
 
   return (
     <Router>
+      <DeveloperSplash />
       <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
         <Header user={user} setUser={setUser} />
 
