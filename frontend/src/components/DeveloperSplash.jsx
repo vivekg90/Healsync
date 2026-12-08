@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 // Import your photo from assets
 import vivekPhoto from "../assets/vivek.jpg";
 
-const SPLASH_DURATION_MS = 5000;
+const SPLASH_DURATION_MS = 10000;
 
 export default function DeveloperSplash() {
   const [visible, setVisible] = useState(() => {
